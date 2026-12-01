@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+     <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+        }
+
+        .feature-section{
+            width:100%;
+            padding:80px 8%;
+        }
+
+        .feature-container{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:30px;
+            flex-wrap:wrap;
+        }
+
+        .feature-box{
+            width:30%;
+            min-width:280px;
+            background:white;
+            padding:40px 25px;
+            text-align:center;
+            border-radius:15px;
+            transition:0.4s;
+            box-shadow:0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-box:hover{
+            transform:translateY(-10px);
+        }
+
+        .icon-box{
+            width:110px;
+            height:110px;
+            margin:auto;
+            margin-bottom:25px;
+            border-radius:20px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:50px;
+        }
+
+        .blue{
+            background:#e8f0ff;
+            color:#0b3d91;
+        }
+
+        .green{
+            background:#eaf8ec;
+            color:#198754;
+        }
+
+        .red{
+            background:#ffe9e9;
+            color:#dc3545;
+        }
+
+        .feature-box h2{
+            font-size:28px;
+            margin-bottom:15px;
+            color:#0b1f3a;
+        }
+
+        .line{
+            width:80px;
+            height:4px;
+            background:#0b3d91;
+            margin:15px auto 25px;
+            border-radius:10px;
+        }
+
+        .feature-box p{
+            font-size:18px;
+            line-height:32px;
+            color:#555;
+            margin-bottom:25px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 30px;
+            background:#0b3d91;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#072d6b;
+        }
+
+        @media(max-width:992px){
+
+            .feature-container{
+                justify-content:center;
+            }
+
+            .feature-box{
+                width:45%;
+            }
+        }
+
+        @media(max-width:768px){
+
+            .feature-box{
+                width:100%;
+            }
+        }
+
+        .success-section{
+    width:100%;
+    padding:100px 8%;
+    background:linear-gradient(to bottom,#0f0f0f,#1a1a1a);
+    position:relative;
+    overflow:hidden;
+}
+
+.success-section::before{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:rgba(255,204,0,0.06);
+    border-radius:50%;
+    top:-120px;
+    left:-120px;
+    filter:blur(80px);
+}
+
+.success-section::after{
+    content:'';
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(255,255,255,0.03);
+    border-radius:50%;
+    bottom:-120px;
+    right:-120px;
+    filter:blur(80px);
+}
+
+.success-title{
+    text-align:center;
+    margin-bottom:70px;
+    position:relative;
+    z-index:2;
+}
+
+.success-title h2{
+    color:#ffffff;
+    font-size:60px;
+    font-weight:700;
+    letter-spacing:3px;
+    margin-bottom:18px;
+}
+
+.success-title p{
+    color:#cfcfcf;
+    font-size:18px;
+    line-height:30px;
+}
+
+.success-container{
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+    position:relative;
+    z-index:2;
+}
+
+.success-card{
+    width:340px;
+    padding:45px 30px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    text-align:center;
+    transition:0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.success-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,204,0,0.08),
+        transparent
+    );
+    transition:0.6s;
+}
+
+.success-card:hover::before{
+    left:100%;
+}
+
+.success-card:hover{
+    transform:translateY(-12px);
+    border-color:#ffcc00;
+    box-shadow:0 0 30px rgba(255,204,0,0.15);
+}
+
+.success-icon{
+    width:95px;
+    height:95px;
+    margin:auto;
+    margin-bottom:30px;
+    border-radius:22px;
+    background:rgba(255,204,0,0.12);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid rgba(255,204,0,0.15);
+}
+
+.success-icon i{
+    font-size:40px;
+    color:#ffcc00;
+}
+
+.success-card h3{
+    color:#ffffff;
+    font-size:30px;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+.success-card p{
+    color:#d4d4d4;
+    line-height:30px;
+    font-size:16px;
+    margin-bottom:25px;
+}
+
+.success-card span{
+    display:inline-block;
+    color:#ffcc00;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:1px;
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:15px;
+    width:100%;
+}
+
+@media(max-width:992px){
+
+    .success-title h2{
+        font-size:45px;
+    }
+
+    .success-container{
+        gap:25px;
+    }
+}
+
+@media(max-width:768px){
+
+    .success-card{
+        width:100%;
+    }
+
+    .success-title h2{
+        font-size:38px;
+    }
+}
+
+.hope-section{
+    width:100%;
+    padding:100px 8%;
+    background:transparent;
+    text-align:center;
+}
+
+.hope-heading span{
+    color:#c49b63;
+    font-size:15px;
+    letter-spacing:3px;
+    font-weight:600;
+}
+
+.hope-heading h2{
+    color:white;
+    font-size:55px;
+    margin-top:15px;
+    font-weight:700;
+    text-transform:uppercase;
+}
+
+.hope-heading p{
+    color:#bfbfbf;
+    width:70%;
+    margin:25px auto 70px;
+    line-height:32px;
+    font-size:17px;
+}
+
+.hope-container{
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+}
+
+.hope-card{
+    width:340px;
+    padding:45px 30px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(196,155,99,0.25);
+    backdrop-filter:blur(8px);
+    border-radius:25px;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.hope-card:hover{
+    transform:translateY(-12px);
+    border-color:#c49b63;
+    box-shadow:0 0 25px rgba(196,155,99,0.25);
+}
+
+.hope-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.08),
+        transparent
+    );
+    transition:0.7s;
+}
+
+.hope-card:hover::before{
+    left:100%;
+}
+
+.hope-icon{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:rgba(196,155,99,0.12);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid rgba(196,155,99,0.35);
+}
+
+.hope-icon i{
+    font-size:36px;
+    color:#c49b63;
+}
+
+.hope-card h3{
+    color:white;
+    margin-top:30px;
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.hope-card p{
+    color:#cfcfcf;
+    line-height:30px;
+    font-size:16px;
+}
+
+.hope-line{
+    width:70px;
+    height:3px;
+    background:#c49b63;
+    margin:28px auto 18px;
+    border-radius:10px;
+}
+
+.hope-card span{
+    color:#c49b63;
+    font-size:15px;
+    letter-spacing:1px;
+    font-weight:600;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px){
+
+    .hope-heading h2{
+        font-size:40px;
+    }
+
+    .hope-heading p{
+        width:100%;
+    }
+
+    .hope-card{
+        width:100%;
+    }
+}
+.about-kidlocate{
+    width:100%;
+    padding:120px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.about-box{
+    width:750px;
+    background:rgba(0,0,0,0.70);
+    padding:60px 70px;
+    border-radius:25px;
+    text-align:center;
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 0 35px rgba(0,0,0,0.5);
+    transition:0.4s;
+}
+
+.about-box:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 45px rgba(196,155,99,0.18);
+}
+
+.about-tag{
+    color:#c49b63;
+    letter-spacing:3px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.about-box h2{
+    color:white;
+    font-size:52px;
+    margin-top:18px;
+    margin-bottom:30px;
+    line-height:1.2;
+    font-weight:700;
+}
+
+.about-box p{
+    color:#d3d3d3;
+    font-size:20px;
+    line-height:42px;
+    margin-bottom:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px){
+
+    .about-box{
+        width:100%;
+        padding:45px 30px;
+    }
+
+    .about-box h2{
+        font-size:38px;
+    }
+
+    .about-box p{
+        font-size:17px;
+        line-height:34px;
+    }
+
+}
+/* =========================
+   GLOBAL THEME COLORS
+========================= */
+
+body{
+    background:#081120;
+    color:#ffffff;
+}
+
+/* Navbar */
+
+.ftco-navbar-light{
+    background:rgba(5,10,20,0.92) !important;
+    border-bottom:1px solid rgba(255,204,0,0.08);
+}
+
+.navbar-nav .nav-link{
+    color:#f5f5f5 !important;
+    font-weight:600;
+    letter-spacing:1px;
+    transition:0.3s;
+}
+
+.navbar-nav .nav-link:hover{
+    color:#ffcc00 !important;
+}
+
+/* Hero Section */
+
+.slider-item .overlay{
+    background:rgba(0,0,0,0.55);
+}
+
+.slider-text h1{
+    color:#ffffff;
+    font-weight:700;
+    letter-spacing:3px;
+}
+
+.slider-text p{
+    color:#d6d6d6;
+    line-height:32px;
+}
+
+/* Buttons */
+
+.btn-primary{
+    background:#ffcc00 !important;
+    border:none !important;
+    color:#081120 !important;
+    font-weight:700;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.btn-primary:hover{
+    background:#ffd633 !important;
+    transform:translateY(-3px);
+}
+
+.btn-outline-white{
+    border:2px solid #ffffff !important;
+    color:#ffffff !important;
+    border-radius:10px;
+}
+
+.btn-outline-white:hover{
+    background:#ffffff !important;
+    color:#081120 !important;
+}
+
+/* About Section */
+
+.about-kidlocate{
+    background:linear-gradient(to bottom,#081120,#0d1b2e);
+}
+
+.about-box{
+    background:rgba(8,17,32,0.88);
+    border:1px solid rgba(255,204,0,0.15);
+}
+
+.about-tag{
+    color:#ffcc00;
+}
+
+.about-box h2{
+    color:#ffffff;
+}
+
+.about-box p{
+    color:#d6d6d6;
+}
+
+/* Feature Cards */
+
+.feature-section{
+    background:#0d1b2e;
+}
+
+.feature-box{
+    background:#132238;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.feature-box h2{
+    color:#ffffff;
+}
+
+.feature-box p{
+    color:#cfcfcf;
+}
+
+.feature-box:hover{
+    box-shadow:0 0 30px rgba(255,204,0,0.12);
+}
+
+.line{
+    background:#ffcc00;
+}
+
+/* Icons */
+
+.blue{
+    background:rgba(0,123,255,0.12);
+    color:#4da3ff;
+}
+
+.green{
+    background:rgba(25,135,84,0.12);
+    color:#4ade80;
+}
+
+.red{
+    background:rgba(220,53,69,0.12);
+    color:#ff6b6b;
+}
+
+/* Counter Section */
+
+.ftco-counter{
+    position:relative;
+}
+
+.ftco-counter .overlay{
+    background:rgba(0,0,0,0.72);
+}
+
+.block-18{
+    background:rgba(255,255,255,0.04);
+    padding:30px 20px;
+    border-radius:18px;
+    transition:0.3s;
+}
+
+.block-18:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px rgba(255,204,0,0.12);
+}
+
+.block-18 .icon i{
+    color:#ffcc00;
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.block-18 .number{
+    color:#ffffff;
+    font-size:34px;
+}
+
+.block-18 span{
+    color:#d4d4d4;
+}
+
+/* Success Section */
+
+.success-section{
+    background:linear-gradient(to bottom,#081120,#111827);
+}
+
+/* Hope Section */
+
+.hope-section{
+    background:#0d1b2e;
+}
+
+/* Footer */
+
+.ftco-footer{
+    background:#050b16;
+    border-top:1px solid rgba(255,255,255,0.05);
+}
+
+.ftco-footer p,
+.ftco-footer li,
+.ftco-footer span{
+    color:#cfcfcf !important;
+}
+
+.ftco-footer h2{
+    color:#ffffff !important;
+}
+
+.ftco-footer a{
+    color:#d6d6d6 !important;
+    transition:0.3s;
+}
+
+.ftco-footer a:hover{
+    color:#ffcc00 !important;
+}
+
+/* Footer Social Icons */
+
+.ftco-footer-social li a{
+    background:rgba(255,255,255,0.06);
+    border-radius:50%;
+    transition:0.3s;
+}
+
+.ftco-footer-social li a:hover{
+    background:#ffcc00;
+    color:#081120 !important;
+}
+
+/* Scroll Smooth Feel */
+
+.feature-box,
+.success-card,
+.hope-card,
+.about-box,
+.block-18{
+    transition:all 0.4s ease;
+}
+
+
+
+
+
+/* =========================================
+   KIDLOCATE USER PAGE - NAVIGATION
+   Matching the approved navy and gold theme
+========================================= */
+html, body { max-width: 100%; overflow-x: hidden; }
+body { background: #0b1729; color: #f5f7fb; }
+.kid-navbar {
+    width: 100%; position: relative; z-index: 1000;
+    background: #07172d; border-bottom: 3px solid #ffbd24;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+}
+.kid-navbar-inner {
+    width: 90%; max-width: 1400px; min-height: 96px; margin: auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 25px;
+}
+.kid-brand { display: flex; flex-direction: column; text-decoration: none !important; flex-shrink: 0; }
+.kid-brand-name { color: #fff; font-size: 34px; font-weight: 900; letter-spacing: 1.5px; line-height: 1.1; }
+.kid-brand-name span { color: #ffbd24; }
+.kid-brand small { color: #d1dbea; font-size: 10px; letter-spacing: 2px; margin-top: 7px; }
+.kid-nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+.kid-nav-link {
+    display: inline-flex; align-items: center; gap: 9px; padding: 13px 16px;
+    color: #f5f7fb !important; font-size: 13px; font-weight: 700;
+    letter-spacing: .6px; text-decoration: none !important; white-space: nowrap;
+    border-radius: 8px; transition: .25s ease;
+}
+.kid-nav-link > i:first-child { color: #ffbd24; }
+.kid-nav-link:hover { color: #ffbd24 !important; background: rgba(255,189,36,.09); }
+.kid-dropdown { position: relative; }
+.kid-chevron { font-size: 10px; margin-left: 2px; }
+.kid-dropdown-menu {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 205px; padding: 8px; background: #10243e;
+    border: 1px solid rgba(255,189,36,.45); border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.35); z-index: 2000;
+}
+.kid-dropdown:hover .kid-dropdown-menu,
+.kid-dropdown:focus-within .kid-dropdown-menu { display: block; }
+.kid-dropdown-menu a {
+    display: block; padding: 12px 13px; color: #f5f7fb !important;
+    font-size: 12px; font-weight: 700; text-decoration: none !important;
+    border-radius: 7px; white-space: nowrap;
+}
+.kid-dropdown-menu a i { width: 22px; color: #ffbd24; }
+.kid-dropdown-menu a:hover { color: #ffbd24 !important; background: rgba(255,189,36,.1); }
+.kid-nav-toggle {
+    display: none; border: 1px solid rgba(255,189,36,.6); color: #ffbd24;
+    background: transparent; border-radius: 7px; padding: 9px 12px; font-size: 20px;
+}
+
+/* =========================================
+   STATISTICS - SINGLE RESPONSIVE ROW
+========================================= */
+#section-counter.ftco-counter {
+    width: 100%; position: relative; padding: 85px 0;
+    background-size: cover !important; background-position: center center !important;
+    background-repeat: no-repeat !important; overflow: hidden;
+}
+#section-counter .overlay {
+    position: absolute; inset: 0; background: rgba(3,15,32,.48) !important; z-index: 0;
+}
+#section-counter .container { position: relative; z-index: 1; width: 90%; max-width: 1250px; }
+#section-counter .row.justify-content-center { margin: 0; }
+#section-counter .col-md-10 { flex: 0 0 100%; max-width: 100%; padding: 0; }
+#section-counter .col-md-10 > .row { display: flex; flex-wrap: wrap; margin: 0 -12px; }
+#section-counter .counter-wrap {
+    flex: 0 0 25%; max-width: 25%; padding: 12px;
+    display: flex; align-items: stretch; justify-content: center;
+}
+#section-counter .block-18 {
+    width: 100%; min-height: 205px; padding: 28px 16px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(5,24,49,.88); border: 1px solid rgba(255,189,36,.65);
+    border-radius: 16px; text-align: center; backdrop-filter: blur(7px);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+#section-counter .block-18:hover {
+    transform: translateY(-9px); border-color: #ffbd24;
+    box-shadow: 0 15px 35px rgba(0,0,0,.35), 0 0 20px rgba(255,189,36,.16);
+}
+#section-counter .block-18 .icon { margin-bottom: 13px; }
+#section-counter .block-18 .icon i { color: #ffbd24; font-size: 31px; }
+#section-counter .block-18 .number { display: block; color: #ffbd24; font-size: 38px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+#section-counter .block-18 span { display: block; color: #fff; font-size: 14px; font-weight: 600; }
+
+/* =========================================
+   FOOTER - FOUR ALIGNED COLUMNS
+   Existing headings and content are retained
+========================================= */
+.ftco-footer {
+    width: 100%; position: relative; margin: 0;
+    padding: 75px 0 0 !important; background-size: cover !important;
+    background-position: center !important; background-repeat: no-repeat !important;
+    overflow: hidden;
+}
+.ftco-footer > .overlay { position: absolute; inset: 0; background: rgba(3,15,32,.91) !important; }
+.ftco-footer > .container { position: relative; z-index: 2; width: 90%; max-width: 1400px; }
+.ftco-footer .row.mb-5 {
+    display: grid; grid-template-columns: 1.1fr 1.3fr .8fr 1fr;
+    gap: 38px; margin: 0 0 35px; align-items: start;
+}
+.ftco-footer .row.mb-5 > [class*="col-"] { width: auto; max-width: none; flex: initial; padding: 0; margin: 0 !important; }
+.ftco-footer .ftco-footer-widget { margin: 0 !important; }
+.ftco-footer .ftco-heading-2 { color: #fff !important; font-size: 20px; font-weight: 700; margin: 0 0 22px; }
+.ftco-footer .ftco-heading-2::after { content: ""; display: block; width: 45px; height: 3px; background: #ffbd24; border-radius: 5px; margin-top: 13px; }
+.ftco-footer p, .ftco-footer li, .ftco-footer .text, .ftco-footer .meta { color: #c7d2e1 !important; font-size: 13px; line-height: 1.8; }
+.ftco-footer p { margin-bottom: 16px; }
+.ftco-footer .heading { color: #fff !important; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.ftco-footer .block-21 { margin-bottom: 22px !important; }
+.ftco-footer .block-21 .meta { display: flex; gap: 16px; flex-wrap: wrap; }
+.ftco-footer .block-21 .meta span { color: #ffbd24 !important; margin-right: 5px; }
+.ftco-footer .list-unstyled { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+.ftco-footer .list-unstyled li { list-style: none !important; margin: 0 0 10px; }
+.ftco-footer .list-unstyled li::before { content: "›"; color: #ffbd24; font-size: 19px; margin-right: 9px; }
+.ftco-footer .ftco-footer-social { display: flex; gap: 10px; margin-top: 22px !important; }
+.ftco-footer .ftco-footer-social li { margin: 0 !important; }
+.ftco-footer .ftco-footer-social li::before { content: none !important; }
+.ftco-footer .ftco-footer-social a {
+    width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,189,36,.5); border-radius: 50%;
+    color: #ffbd24 !important; background: rgba(255,255,255,.04); transition: .3s;
+}
+.ftco-footer .ftco-footer-social a:hover { background: #ffbd24; color: #07172d !important; transform: translateY(-4px); }
+.ftco-footer .block-23 ul { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+.ftco-footer .block-23 li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.ftco-footer .block-23 li .icon { color: #ffbd24 !important; width: 18px; flex-shrink: 0; }
+.ftco-footer .copyright-row { border-top: 1px solid rgba(255,189,36,.25); padding: 20px 0; }
+.ftco-footer .copyright-row p { margin: 0; text-align: center; }
+
+@media (max-width: 991px) {
+    .kid-navbar-inner { min-height: 82px; flex-wrap: wrap; padding: 14px 0; }
+    .kid-nav-toggle { display: block; }
+    .kid-nav-links { display: none; flex: 0 0 100%; width: 100%; align-items: stretch; flex-direction: column; gap: 4px; padding: 8px 0 12px; }
+    .kid-nav-links.is-open { display: flex; }
+    .kid-nav-link { width: 100%; justify-content: flex-start; }
+    .kid-dropdown-menu { position: static; margin: 4px 0 8px 15px; box-shadow: none; }
+    .kid-dropdown:hover .kid-dropdown-menu { display: none; }
+    .kid-dropdown.is-open .kid-dropdown-menu { display: block; }
+    #section-counter .counter-wrap { flex: 0 0 50%; max-width: 50%; }
+    .ftco-footer .row.mb-5 { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 35px; }
+}
+@media (max-width: 575px) {
+    .kid-navbar-inner { width: 90%; }
+    .kid-brand-name { font-size: 29px; }
+    #section-counter.ftco-counter { padding: 55px 0; }
+    #section-counter .counter-wrap { flex: 0 0 100%; max-width: 100%; }
+    #section-counter .block-18 { min-height: 175px; }
+    .ftco-footer { padding-top: 50px !important; }
+    .ftco-footer .row.mb-5 { grid-template-columns: 1fr; gap: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kid-nav-link, .ftco-footer *, #section-counter * { transition: none !important; }
+}
+
+    </style>
+
+    <title>KIDLOCATE</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Josefin+Sans:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Great+Vibes" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+
+    <link rel="stylesheet" href="/static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/static/css/magnific-popup.css">
+
+    <link rel="stylesheet" href="/static/css/aos.css">
+
+    <link rel="stylesheet" href="/static/css/ionicons.min.css">
+
+    <link rel="stylesheet" href="/static/css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="/static/css/jquery.timepicker.css">
+
+
+    <link rel="stylesheet" href="/static/css/flaticon.css">
+    <link rel="stylesheet" href="/static/css/icomoon.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  </head>
+  <body>
+    <nav class="kid-navbar" id="ftco-navbar">
+        <div class="kid-navbar-inner">
+            <a class="kid-brand" href="index.html">
+                <span class="kid-brand-name">KID<span>LOCATE</span></span>
+                <small>FIND • PROTECT • BRING BACK</small>
+            </a>
+
+            <button class="kid-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="kid-nav-links">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="kid-nav-links" id="kid-nav-links">
+                <div class="kid-dropdown">
+                    <a class="kid-nav-link" href="room.html">
+                        <i class="fa-solid fa-file-circle-exclamation"></i> COMPLAINT
+                        <i class="fa-solid fa-chevron-down kid-chevron"></i>
+                    </a>
+                    <div class="kid-dropdown-menu">
+                        <a href="/complaint/com/"><i class="fa-solid fa-pen-to-square"></i> POST COMPLAINT</a>
+                        <a href="/complaint/view_rep"><i class="fa-solid fa-reply"></i> VIEW REPLY</a>
+                    </div>
+                </div>
+
+                <a class="kid-nav-link" href="/awairness/view_awair/">
+                    <i class="fa-solid fa-bullhorn"></i> AWAIRNESS
+                </a>
+
+                <a class="kid-nav-link" href="/feedback/feed/">
+                    <i class="fa-solid fa-comment-dots"></i> ADD FEEDBACK
+                </a>
+            </div>
+        </div>
+    </nav>
+    <!-- END nav -->
+
+    <section class="home-slider owl-carousel">
+      <!-- <div class="slider-item" style="background-image: url(images/main-bg.jpg);">
+        <div class="overlay"></div> -->
+        <!-- <div class="container"> -->
+          <!-- <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true"> -->
+
+            <!-- <div class="col-md-8 col-sm-12 text-center ftco-animate"> -->
+                <!-- <h3 class="subheading"> Welcome To</h3> -->
+
+              <!-- <h1 class="mb-4">KIDLOCATE</h1> -->
+              <!-- <p class="mb-4 mb-md-5"> KidLocate is a platform designed to help find missing children and persons quickly through community support and police assistance.</p> -->
+              <!-- <p><a href="#" class="btn btn-primary p-3 px-xl-4 py-xl-3"></a> <a href="#" class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3"></a></p> -->
+            <!-- </div> -->
+
+          <!-- </div> -->
+        <!-- </div> -->
+      <!-- </div> -->
+
+     <div class="slider-item" style="background-image: url('/static/images/top user.png');">
+        <div class="overlay"></div>
+        <div class="container">
+          <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
+
+            <div class="col-md-8 col-sm-12 text-center ftco-animate">
+                <span class="subheading"></span>
+              <!-- <h1 class="mb-4"><b>KIDLOCATE</b></h1>
+              <p class="mb-4 mb-md-5"> KidLocate is a platform designed to help find missing children and persons quickly through community support and police assistance..</p>
+              <p><a href="#" class="btn btn-primary p-3 px-xl-4 py-xl-3">VIEW MISSING CASES</a></p>
+              <p><a href="#" class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3">LOGIN</a></p> -->
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="slider-item" style="background-image: url(images/bg_3.jpg);">
+        <div class="overlay"></div>
+        <div class="container">
+          <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
+
+            <div class="col-md-8 col-sm-12 text-center ftco-animate">
+                <span class="subheading">Welcome</span>
+              <h1 class="mb-4">Creamy Hot and Ready to Serve</h1>
+              <p class="mb-4 mb-md-5">A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+              <p><a href="#" class="btn btn-primary p-3 px-xl-4 py-xl-3">Order Now</a> <a href="#" class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3">View Menu</a></p>
+            </div>
+
+          </div>
+        </div>
+      </div> -->
+    </section>
+
+    <section class="ftco-intro">
+        <!-- <div class="container-wrap">
+            <div class="wrap d-md-flex align-items-xl-end">
+                <div class="info">
+                    <div class="row no-gutters">
+                        <div class="col-md-4 d-flex ftco-animate">
+                            <div class="icon"><span class="icon-phone"></span></div>
+                            <div class="text">
+                                <h3>000 (123) 456 7890</h3>
+                                <p>A small river named Duden flows by their place and supplies.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex ftco-animate">
+                            <div class="icon"><span class="icon-my_location"></span></div>
+                            <div class="text">
+                                <h3>198 West 21th Street</h3>
+                                <p> 203 Fake St. Mountain View, San Francisco, California, USA</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-flex ftco-animate">
+                            <div class="icon"><span class="icon-clock-o"></span></div>
+                            <div class="text">
+                                <h3>Open Monday-Friday</h3>
+                                <p>8:00am - 9:00pm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- <div class="book p-4">
+                    <h3>Book a Table</h3>
+                    <form action="#" class="appointment-form">
+                        <div class="d-md-flex">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="First Name">
+                            </div>
+                            <div class="form-group ml-md-4">
+                                <input type="text" class="form-control" placeholder="Last Name">
+                            </div>
+                        </div>
+                        <div class="d-md-flex">
+                            <div class="form-group">
+                                <div class="input-wrap">
+                            <div class="icon"><span class="ion-md-calendar"></span></div>
+                            <input type="text" class="form-control appointment_date" placeholder="Date">
+                        </div>
+                            </div>
+                            <div class="form-group ml-md-4">
+                                <div class="input-wrap">
+                            <div class="icon"><span class="ion-ios-clock"></span></div>
+                            <input type="text" class="form-control appointment_time" placeholder="Time">
+                        </div>
+                            </div>
+                            <div class="form-group ml-md-4">
+                                <input type="text" class="form-control" placeholder="Phone">
+                            </div>
+                        </div>
+                        <div class="d-md-flex">
+                            <div class="form-group">
+                      <textarea name="" id="" cols="30" rows="2" class="form-control" placeholder="Message"></textarea>
+                    </div>
+                    <div class="form-group ml-md-4">
+                      <input type="submit" value="Appointment" class="btn btn-white py-3 px-4">
+                    </div>
+                        </div>
+                    </form>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <section class="about-kidlocate">
+
+    <div class="about-box">
+
+        <span class="about-tag">SAFE • QUICK • SUPPORTIVE</span>
+
+        <h2>
+            Bringing Hope To Families
+        </h2>
+
+        <p>
+            KidLocate is a trusted platform created to help find missing
+            children and persons quickly and safely. Users can report
+            missing cases, access emergency contacts, and stay updated
+            through awareness alerts.
+        </p>
+
+        <p>
+            Our mission is to reconnect families, spread hope, and build
+            a safer community with the support of police, volunteers,
+            and the public.
+        </p>
+
+    </div>
+
+</section>
+
+
+    <section class="feature-section">
+
+        <div class="feature-container">
+
+            <!-- Box 1 -->
+
+            <div class="feature-box">
+
+                <div class="icon-box blue">
+                    <i class="fa-solid fa-user-secret"></i>
+                </div>
+
+                <h2>REPORT MISSING PERSON</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    Report missing child or person details with image and location information.
+                </p>
+
+                <a href="/missing/miss/" class="btn">Report Now</a>
+
+            </div>
+
+            <!-- Box 2 -->
+
+            <div class="feature-box">
+
+                <div class="icon-box green">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                </div>
+
+                <h2>VIEW MISSING CASES</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    View and search missing cases shared by users and police stations.
+                </p>
+
+                <a href="/missing/view_miss3/" class="btn">View Cases</a>
+
+            </div>
+
+            <!-- Box 3 -->
+
+            <div class="feature-box">
+
+                <div class="icon-box red">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <h2>EMERGENCY NUMBERS</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    Access important emergency contact numbers quickly during emergencies.
+                </p>
+
+                <a href="/emergency_no/view_emer/" class="btn">VIEW</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- <section class="ftco-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 pr-md-5">
+                    <div class="heading-section text-md-right ftco-animate">
+                <span class="subheading">Discover</span>
+                <h2 class="mb-4">Our Menu</h2>
+                <p class="mb-4">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.</p>
+                <p><a href="#" class="btn btn-primary btn-outline-primary px-4 py-3">View Full Menu</a></p>
+              </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="menu-entry">
+                                <a href="#" class="img" style="background-image: url(images/menu-1.jpg);"></a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-entry mt-lg-4">
+                                <a href="#" class="img" style="background-image: url(images/menu-2.jpg);"></a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-entry">
+                                <a href="#" class="img" style="background-image: url(images/menu-3.jpg);"></a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-entry mt-lg-4">
+                                <a href="#" class="img" style="background-image: url(images/menu-4.jpg);"></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ -->
+    <section class="ftco-counter img" id="section-counter" style="background-image: url('/static/bottom kid.png');" data-stellar-background-ratio="0.5">
+
+    <div class="overlay"></div>
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-10">
+
+                <div class="row">
+
+                    <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
+
+                        <div class="block-18 text-center">
+
+                            <div class="text">
+
+                                <div class="icon">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+
+                                <strong class="number">250+</strong>
+
+                                <span>Cases Reported</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
+
+                        <div class="block-18 text-center">
+
+                            <div class="text">
+
+                                <div class="icon">
+                                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                                </div>
+
+                                <strong class="number">180+</strong>
+
+                                <span>People Located</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
+
+                        <div class="block-18 text-center">
+
+                            <div class="text">
+
+                                <div class="icon">
+                                    <i class="fa-solid fa-handshake-angle"></i>
+                                </div>
+
+                                <strong class="number">500+</strong>
+
+                                <span>Community Helpers</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="col-md-3 d-flex justify-content-center counter-wrap ftco-animate">
+
+                        <div class="block-18 text-center">
+
+                            <div class="text">
+
+                                <div class="icon">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+
+                                <strong class="number">24/7</strong>
+
+                                <span>Emergency Support</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <section class="success-section">
+
+    <div class="success-title">
+        <h2>SUCCESS STORIES</h2>
+        <p>Real stories of hope, reunion, and community support.</p>
+    </div>
+
+    <div class="success-container">
+
+        <div class="success-card">
+            <div class="success-icon">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+
+            <h3>Child Reunited Safely</h3>
+
+            <p>
+                A missing 10-year-old child was located within 6 hours
+                after the case was shared through KidLocate alerts.
+            </p>
+
+            <span>Kerala, India</span>
+        </div>
+
+        <div class="success-card">
+            <div class="success-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <h3>Community Support</h3>
+
+            <p>
+                Local volunteers and police worked together to help
+                identify and safely return a missing person home.
+            </p>
+
+            <span>Kochi City</span>
+        </div>
+
+        <div class="success-card">
+            <div class="success-icon">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+
+            <h3>Emergency Response</h3>
+
+            <p>
+                Emergency contacts and instant reporting helped speed up
+                search operations during a critical case.
+            </p>
+
+            <span>24/7 Assistance</span>
+        </div>
+
+    </div>
+
+<!-- </section>
+    <section class="ftco-gallery">
+        <div class="container-wrap">
+            <div class="row no-gutters">
+                    <div class="col-md-3 ftco-animate">
+                        <a href="gallery.html" class="gallery img d-flex align-items-center" style="background-image: url(images/main-bg.jpg);">
+                            <div class="icon mb-4 d-flex align-items-center justify-content-center">
+                            <span class="icon-search"></span>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 ftco-animate">
+                        <a href="gallery.html" class="gallery img d-flex align-items-center" style="background-image: url(images/gallery-2.jpg);">
+                            <div class="icon mb-4 d-flex align-items-center justify-content-center">
+                            <span class="icon-search"></span>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 ftco-animate">
+                        <a href="gallery.html" class="gallery img d-flex align-items-center" style="background-image: url(images/gallery-3.jpg);">
+                            <div class="icon mb-4 d-flex align-items-center justify-content-center">
+                            <span class="icon-search"></span>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 ftco-animate">
+                        <a href="gallery.html" class="gallery img d-flex align-items-center" style="background-image: url(images/gallery-4.jpg);">
+                            <div class="icon mb-4 d-flex align-items-center justify-content-center">
+                            <span class="icon-search"></span>
+                        </div>
+                        </a>
+                    </div>
+        </div>
+        </div>
+    </section>
+ -->
+        <!-- <section class="ftco-menu">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+          <div class="col-md-7 heading-section text-center ftco-animate">
+            <span class="subheading">Discover</span>
+            <h2 class="mb-4">Our Products</h2>
+            <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+          </div>
+        </div>
+            <div class="row d-md-flex">
+                <div class="col-lg-12 ftco-animate p-md-5">
+                    <div class="row">
+                  <div class="col-md-12 nav-link-wrap mb-5">
+                    <div class="nav ftco-animate nav-pills justify-content-center" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                      <a class="nav-link active" id="v-pills-1-tab" data-toggle="pill" href="#v-pills-1" role="tab" aria-controls="v-pills-1" aria-selected="true">Main Dish</a>
+
+                      <a class="nav-link" id="v-pills-2-tab" data-toggle="pill" href="#v-pills-2" role="tab" aria-controls="v-pills-2" aria-selected="false">Drinks</a>
+
+                      <a class="nav-link" id="v-pills-3-tab" data-toggle="pill" href="#v-pills-3" role="tab" aria-controls="v-pills-3" aria-selected="false">Desserts</a>
+                    </div>
+                  </div>
+                  <div class="col-md-12 d-flex align-items-center">
+
+                    <div class="tab-content ftco-animate" id="v-pills-tabContent">
+
+                      <div class="tab-pane fade show active" id="v-pills-1" role="tabpanel" aria-labelledby="v-pills-1-tab">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <div class="menu-wrap">
+                                    <a href="#" class="menu-img img mb-4" style="background-image: url(images/dish-1.jpg);"></a>
+                                    <div class="text">
+                                        <h3><a href="#">Grilled Beef</a></h3>
+                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+                                        <p class="price"><span>$2.90</span></p>
+                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="menu-wrap">
+                                    <a href="#" class="menu-img img mb-4" style="background-image: url(images/dish-2.jpg);"></a>
+                                    <div class="text">
+                                        <h3><a href="#">Grilled Beef</a></h3>
+                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+                                        <p class="price"><span>$2.90</span></p>
+                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="menu-wrap">
+                                    <a href="#" class="menu-img img mb-4" style="background-image: url(images/dish-3.jpg);"></a>
+                                    <div class="text">
+                                        <h3><a href="#">Grilled Beef</a></h3>
+                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+                                        <p class="price"><span>$2.90</span></p>
+                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                      </div>
+
+                      <div class="tab-pane fade" id="v-pills-2" role="tabpanel" aria-labelledby="v-pills-2-tab">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <div class="menu-wrap">
+                                    <a href="#" class="menu-img img mb-4" style="background-image: url(images/drink-1.jpg);"></a>
+                                    <div class="text">
+                                        <h3><a href="#">Lemonade Juice</a></h3>
+                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+                                        <p class="price"><span>$2.90</span></p>
+                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="menu-wrap">
+                                    <a href="#" class="menu-img img mb-4" style="background-image: url(images/drink-2.jpg);"></a>
+                                    <div class="text">
+                                        <h3><a href="#">Pineapple Juice</a></h3>
+                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+                                        <p class="price"><span>$2.90</span></p>
+                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="menu-wrap">
+                                    <a href="#" class="menu-img img mb-4" style="background-image: url(images/drink-3.jpg);"></a>
+                                    <div class="text">
+                                        <h3><a href="#">Soda Drinks</a></h3>
+                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+                                        <p class="price"><span>$2.90</span></p>
+                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                      </div>
+
+                      <div class="tab-pane fade" id="v-pills-3" role="tabpanel" aria-labelledby="v-pills-3-tab">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <div class="menu-wrap">
+                                    <a href="#" class="menu-img img mb-4" style="background-image: url(images/dessert-1.jpg);"></a>
+                                    <div class="text">
+                                        <h3><a href="#">Hot Cake Honey</a></h3>
+                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+                                        <p class="price"><span>$2.90</span></p>
+                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="menu-wrap">
+                                    <a href="#" class="menu-img img mb-4" style="background-image: url(images/dessert-2.jpg);"></a>
+                                    <div class="text">
+                                        <h3><a href="#">Hot Cake Honey</a></h3>
+                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+                                        <p class="price"><span>$2.90</span></p>
+                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="menu-wrap">
+                                    <a href="#" class="menu-img img mb-4" style="background-image: url(images/dessert-3.jpg);"></a>
+                                    <div class="text">
+                                        <h3><a href="#">Hot Cake Honey</a></h3>
+                                        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia.</p>
+                                        <p class="price"><span>$2.90</span></p>
+                                        <p><a href="#" class="btn btn-primary btn-outline-primary">Add to cart</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ftco-section img" id="ftco-testimony" style="background-image: url(images/bg_1.jpg);"  data-stellar-background-ratio="0.5">
+        <div class="overlay"></div>
+        <div class="container">
+          <div class="row justify-content-center mb-5">
+            <div class="col-md-7 heading-section text-center ftco-animate">
+                <span class="subheading">Testimony</span>
+              <h2 class="mb-4">Customers Says</h2>
+              <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+            </div>
+          </div>
+        </div>
+        <div class="container-wrap">
+          <div class="row d-flex no-gutters">
+            <div class="col-lg align-self-sm-end ftco-animate">
+              <div class="testimony">
+                 <blockquote>
+                    <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small.&rdquo;</p>
+                  </blockquote>
+                  <div class="author d-flex mt-4">
+                    <div class="image mr-3 align-self-center">
+                      <img src="images/person_1.jpg" alt="">
+                    </div>
+                    <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-lg align-self-sm-end">
+              <div class="testimony overlay">
+                 <blockquote>
+                    <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small line of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.&rdquo;</p>
+                  </blockquote>
+                  <div class="author d-flex mt-4">
+                    <div class="image mr-3 align-self-center">
+                      <img src="images/person_2.jpg" alt="">
+                    </div>
+                    <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-lg align-self-sm-end ftco-animate">
+              <div class="testimony">
+                 <blockquote>
+                    <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small  line of blind text by the name. &rdquo;</p>
+                  </blockquote>
+                  <div class="author d-flex mt-4">
+                    <div class="image mr-3 align-self-center">
+                      <img src="images/person_3.jpg" alt="">
+                    </div>
+                    <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-lg align-self-sm-end">
+              <div class="testimony overlay">
+                 <blockquote>
+                    <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however.&rdquo;</p>
+                  </blockquote>
+                  <div class="author d-flex mt-4">
+                    <div class="image mr-3 align-self-center">
+                      <img src="images/person_2.jpg" alt="">
+                    </div>
+                    <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-lg align-self-sm-end ftco-animate">
+              <div class="testimony">
+                <blockquote>
+                  <p>&ldquo;Even the all-powerful Pointing has no control about the blind texts it is an almost unorthographic life One day however a small  line of blind text by the name. &rdquo;</p>
+                </blockquote>
+                <div class="author d-flex mt-4">
+                  <div class="image mr-3 align-self-center">
+                    <img src="images/person_3.jpg" alt="">
+                  </div>
+                  <div class="name align-self-center">Louise Kelly <span class="position">Illustrator Designer</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+
+   <section class="hope-section">
+
+    <div class="hope-heading">
+        <span>TOGETHER WE CAN HELP</span>
+        <h2>Hope Starts With One Report</h2>
+
+        <p>
+            Every missing person deserves to be found safely.
+            With community support, quick reporting, and awareness,
+            KidLocate helps families reconnect with their loved ones.
+        </p>
+    </div>
+
+    <div class="hope-container">
+
+        <!-- CARD 1 -->
+        <div class="hope-card">
+            <div class="hope-icon">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+
+            <h3>Fast Community Alerts</h3>
+
+            <p>
+                Instant case sharing helps nearby people stay alert
+                and support search operations quickly.
+            </p>
+
+            <div class="hope-line"></div>
+
+            <span>Emergency Awareness</span>
+        </div>
+
+
+        <!-- CARD 2 -->
+        <div class="hope-card">
+            <div class="hope-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <h3>Safe & Trusted Reporting</h3>
+
+            <p>
+                Families can securely report missing cases and receive
+                timely support from authorities and volunteers.
+            </p>
+
+            <div class="hope-line"></div>
+
+            <span>24/7 Support</span>
+        </div>
+
+
+        <!-- CARD 3 -->
+        <div class="hope-card">
+            <div class="hope-icon">
+                <i class="fa-solid fa-people-group"></i>
+            </div>
+
+            <h3>Power Of Unity</h3>
+
+            <p>
+                When communities work together, hope becomes stronger
+                and chances of reunion increase significantly.
+            </p>
+
+            <div class="hope-line"></div>
+
+            <span>Community Driven</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+        <!-- <section class="ftco-appointment">
+            <div class="overlay"></div>
+        <div class="container-wrap">
+            <div class="row no-gutters d-md-flex align-items-center">
+                <div class="col-md-6 d-flex align-self-stretch">
+                    <div id="map"></div>
+                </div>
+                <div class="col-md-6 appointment ftco-animate">
+                    <h3 class="mb-3">Book a Table</h3>
+                    <form action="#" class="appointment-form">
+                        <div class="d-md-flex">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="First Name">
+                            </div>
+                            <div class="form-group ml-md-4">
+                                <input type="text" class="form-control" placeholder="Last Name">
+                            </div>
+                        </div>
+                        <div class="d-md-flex">
+                            <div class="form-group">
+                                <div class="input-wrap">
+                            <div class="icon"><span class="ion-md-calendar"></span></div>
+                            <input type="text" class="form-control appointment_date" placeholder="Date">
+                        </div>
+                            </div>
+                            <div class="form-group ml-md-4">
+                                <div class="input-wrap">
+                            <div class="icon"><span class="ion-ios-clock"></span></div>
+                            <input type="text" class="form-control appointment_time" placeholder="Time">
+                        </div>
+                            </div>
+                            <div class="form-group ml-md-4">
+                                <input type="text" class="form-control" placeholder="Phone">
+                            </div>
+                        </div>
+                        <div class="d-md-flex">
+                            <div class="form-group">
+                      <textarea name="" id="" cols="30" rows="2" class="form-control" placeholder="Message"></textarea>
+                    </div>
+                    <div class="form-group ml-md-4">
+                      <input type="submit" value="Appointment" class="btn btn-primary py-3 px-4">
+                    </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+ -->
+   <footer class="ftco-footer ftco-section img" style="background-image: url('/static/images/footerkid.png');">
+
+    <div class="overlay"></div>
+
+    <div class="container">
+
+        <div class="row mb-5">
+
+            <!-- ABOUT -->
+            <div class="col-lg-3 col-md-6 mb-5 mb-md-5">
+
+                <div class="ftco-footer-widget mb-4">
+
+                    <h2 class="ftco-heading-2">About KidLocate</h2>
+
+                    <p>
+                        KidLocate is a missing person assistance platform
+                        created to support families during emergencies.
+                        Our mission is to spread awareness, encourage fast
+                        reporting, and help reunite loved ones safely.
+                    </p>
+
+                    <ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-5">
+
+                        <li class="ftco-animate">
+                            <a href="#">
+                                <span class="icon-twitter"></span>
+                            </a>
+                        </li>
+
+                        <li class="ftco-animate">
+                            <a href="#">
+                                <span class="icon-facebook"></span>
+                            </a>
+                        </li>
+
+                        <li class="ftco-animate">
+                            <a href="#">
+                                <span class="icon-instagram"></span>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- HOPE STORIES -->
+            <div class="col-lg-4 col-md-6 mb-5 mb-md-5">
+
+                <div class="ftco-footer-widget mb-4">
+
+                    <h2 class="ftco-heading-2">Hope & Awareness</h2>
+
+
+                    <div class="block-21 mb-4 d-flex">
+
+                        <div class="text">
+
+                            <h3 class="heading">
+                                Every report matters
+                            </h3>
+
+                            <div class="meta">
+
+                                <div>
+                                    <span class="icon-heart"></span>
+                                    Hope
+                                </div>
+
+                                <div>
+                                    <span class="icon-shield"></span>
+                                    Safety
+                                </div>
+
+                            </div>
+
+                            <p style="color:#bfbfbf; margin-top:10px;">
+                                Quick action and public awareness can
+                                increase the chances of finding missing
+                                persons safely.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="block-21 mb-4 d-flex">
+
+                        <div class="text">
+
+                            <h3 class="heading">
+                                Communities save lives
+                            </h3>
+
+                            <div class="meta">
+
+                                <div>
+                                    <span class="icon-users"></span>
+                                    Support
+                                </div>
+
+                                <div>
+                                    <span class="icon-bell"></span>
+                                    Alerts
+                                </div>
+
+                            </div>
+
+                            <p style="color:#bfbfbf; margin-top:10px;">
+                                Together, communities, volunteers, and
+                                authorities can create safer environments
+                                for everyone.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SERVICES -->
+            <div class="col-lg-2 col-md-6 mb-5 mb-md-5">
+
+                <div class="ftco-footer-widget mb-4 ml-md-4">
+
+                    <h2 class="ftco-heading-2">Features</h2>
+
+                    <ul class="list-unstyled">
+
+                        <li>
+                            <span class="py-2 d-block">Report Missing Cases</span>
+                        </li>
+
+                        <li>
+                            <span class="py-2 d-block">Emergency Contacts</span>
+                        </li>
+
+                        <li>
+                            <span class="py-2 d-block">Awareness Updates</span>
+                        </li>
+
+                        <li>
+                            <span class="py-2 d-block">Community Support</span>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CONTACT -->
+            <div class="col-lg-3 col-md-6 mb-5 mb-md-5">
+
+                <div class="ftco-footer-widget mb-4">
+
+                    <h2 class="ftco-heading-2">Need Help?</h2>
+
+                    <div class="block-23 mb-3">
+
+                        <ul>
+
+                            <li>
+                                <span class="icon icon-map-marker"></span>
+
+                                <span class="text">
+                                    Kerala, India
+                                </span>
+                            </li>
+
+
+                            <li>
+                                <span class="icon icon-phone"></span>
+
+                                <span class="text">
+                                    Emergency Support Available
+                                </span>
+                            </li>
+
+
+                            <li>
+                                <span class="icon icon-envelope"></span>
+
+                                <span class="text">
+                                    support@kidlocate.com
+                                </span>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- COPYRIGHT -->
+        <div class="row">
+
+            <div class="col-md-12 text-center">
+
+                <p class="kid-footer-copyright">
+                    © <script>document.write(new Date().getFullYear());</script>
+                    KidLocate | Together We Bring Hope, Safety &amp; Reunion
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+  <!-- loader -->
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+
+  <script src="/static/js/jquery.min.js"></script>
+  <script src="/static/js/jquery-migrate-3.0.1.min.js"></script>
+  <script src="/static/js/popper.min.js"></script>
+  <script src="/static/js/bootstrap.min.js"></script>
+  <script src="/static/js/jquery.easing.1.3.js"></script>
+  <script src="/static/js/jquery.waypoints.min.js"></script>
+  <script src="/static/js/jquery.stellar.min.js"></script>
+  <script src="/static/js/owl.carousel.min.js"></script>
+  <script src="/static/js/jquery.magnific-popup.min.js"></script>
+  <script src="/static/js/aos.js"></script>
+  <script src="/static/js/jquery.animateNumber.min.js"></script>
+  <script src="/static/js/bootstrap-datepicker.js"></script>
+  <script src="/static/js/jquery.timepicker.min.js"></script>
+  <script src="/static/js/scrollax.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+  <script src="/static/js/google-map.js"></script>
+  <script src="/static/js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const toggle = document.querySelector(".kid-nav-toggle");
+      const links = document.querySelector(".kid-nav-links");
+      const complaint = document.querySelector(".kid-dropdown");
+      if (toggle && links) {
+        toggle.addEventListener("click", function () {
+          const opened = links.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", opened ? "true" : "false");
+        });
+      }
+      if (complaint) {
+        const trigger = complaint.querySelector(".kid-nav-link");
+        if (trigger) {
+          trigger.addEventListener("click", function (event) {
+            if (window.matchMedia("(max-width: 991px)").matches) {
+              event.preventDefault();
+              complaint.classList.toggle("is-open");
+            }
+          });
+        }
+      }
+    });
+  </script>
+
+
+  </body>
+</html>

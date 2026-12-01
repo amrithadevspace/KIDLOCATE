@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>manage police</title>
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<style>
+
+		*{
+			margin:0;
+			padding:0;
+			box-sizing:border-box;
+			font-family:Arial,sans-serif;
+		}
+
+		body{
+			min-height:100vh;
+			padding:50px 20px;
+
+			background:
+			linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),
+			url('/static/images/police-bg.jpg');
+
+			background-size:cover;
+			background-position:center;
+			position:relative;
+		}
+
+		.back-btn{
+			position:absolute;
+			top:25px;
+			left:25px;
+			text-decoration:none;
+			background:rgba(255,255,255,0.12);
+			color:#f7c948;
+			padding:12px 20px;
+			border-radius:12px;
+			font-size:16px;
+			font-weight:bold;
+			border:1px solid rgba(255,196,0,0.4);
+			backdrop-filter:blur(6px);
+			transition:0.3s;
+		}
+
+		.back-btn:hover{
+			background:#f7c948;
+			color:#111;
+			box-shadow:0 0 15px rgba(247,201,72,0.5);
+		}
+
+		.main-box{
+			width:100%;
+			overflow-x:auto;
+			background:rgba(8,15,35,0.92);
+			padding:35px;
+			border-radius:22px;
+			border:1px solid rgba(255,196,0,0.25);
+			backdrop-filter:blur(8px);
+			box-shadow:0 0 35px rgba(0,0,0,0.55);
+			margin-top:40px;
+		}
+
+		h3{
+			text-align:center;
+			color:#f7c948;
+			font-size:34px;
+			margin-bottom:30px;
+			letter-spacing:2px;
+		}
+
+		table{
+			width:100%;
+			border-collapse:collapse;
+			min-width:1500px;
+		}
+
+		th{
+			background:linear-gradient(to right,#f7c948,#d4a017);
+			color:#111;
+			padding:16px;
+			font-size:15px;
+			text-transform:uppercase;
+		}
+
+		td{
+			padding:14px;
+			text-align:center;
+			color:white;
+			font-size:14px;
+			border-bottom:1px solid rgba(255,255,255,0.08);
+			background:rgba(255,255,255,0.03);
+		}
+
+		tr:hover td{
+			background:rgba(247,201,72,0.08);
+			transition:0.3s;
+		}
+
+		a{
+			text-decoration:none;
+			padding:8px 14px;
+			border-radius:8px;
+			font-size:13px;
+			font-weight:bold;
+			margin:3px;
+			display:inline-block;
+			transition:0.3s;
+		}
+
+		a[href*="accept"]{
+			background:#28a745;
+			color:white;
+		}
+
+		a[href*="reject"]{
+			background:#dc3545;
+			color:white;
+		}
+
+		a:hover{
+			transform:scale(1.05);
+			opacity:0.9;
+		}
+
+		@media(max-width:768px){
+
+			h3{
+				font-size:24px;
+			}
+
+			.main-box{
+				padding:20px;
+			}
+
+			.back-btn{
+				top:15px;
+				left:15px;
+				padding:10px 16px;
+				font-size:14px;
+			}
+
+		}
+
+	</style>
+
+</head>
+<body>
+
+	<a href="/temp/admin/" class="back-btn">
+		<i class="fa-solid fa-arrow-left"></i> Home
+	</a>
+
+	<center>
+
+		<div class="main-box">
+
+			<h3>
+				<i class="fa-solid fa-building-shield"></i>
+				MANAGE POLICE STATION
+			</h3>
+
+			<table border="1">
+
+				<tr>
+					<th>Station Name</th>
+					<th>Station ID Number</th>
+					<th>Email</th>
+					<th>Phone Number</th>
+					<th>District</th>
+					<th>Location</th>
+					<th>Address</th>
+					<th>Username</th>
+					<th>Password</th>
+					<th>Manage</th>
+					<th>Status</th>
+				</tr>
+
+		         {% for i in aa %}
+
+				<tr>
+
+					<td>{{i.station_name}}</td>
+					<td>{{i.stationid_no}}</td>
+					<td>{{ i.email }}</td>
+					<td>{{ i.phone }}</td>
+					<td>{{ i.district }}</td>
+					<td>{{ i.city }}</td>
+					<td>{{ i.address }}</td>
+					<td>{{ i.username }}</td>
+					<td>{{ i.password}}</td>
+
+					<td>
+
+					<a href="/police/accept/{{ i.police_id }}">
+						Accept
+					</a>
+
+					<a href="/police/reject/{{ i.police_id }}">
+						Reject
+					</a>
+
+				</td>
+
+					<td>{{ i.status }}</td>
+
+	            {% endfor %}
+
+				</tr>
+
+			</table>
+
+		</div>
+
+	</center>
+
+</body>
+</html>

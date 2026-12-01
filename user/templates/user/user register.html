@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>User Register</title>
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<style>
+
+		*{
+			margin:0;
+			padding:0;
+			box-sizing:border-box;
+			font-family:Arial,sans-serif;
+		}
+
+		body{
+			min-height:100vh;
+			padding:50px 20px;
+			display:flex;
+			justify-content:center;
+			align-items:center;
+
+			background:
+			linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),
+			url('/static/images/user-bg.jpg');
+
+			background-size:cover;
+			background-position:center;
+			position:relative;
+		}
+
+		.back-btn{
+			position:absolute;
+			top:25px;
+			left:25px;
+			text-decoration:none;
+			background:rgba(255,255,255,0.12);
+			color:#f7c948;
+			padding:12px 20px;
+			border-radius:12px;
+			font-size:16px;
+			font-weight:bold;
+			border:1px solid rgba(255,196,0,0.4);
+			backdrop-filter:blur(6px);
+			transition:0.3s;
+		}
+
+		.back-btn:hover{
+			background:#f7c948;
+			color:#111;
+			box-shadow:0 0 15px rgba(247,201,72,0.5);
+		}
+
+		.form-box{
+			width:700px;
+			background:rgba(8,15,35,0.92);
+			padding:45px 35px;
+			border-radius:24px;
+			border:1px solid rgba(255,196,0,0.25);
+			backdrop-filter:blur(8px);
+			box-shadow:0 0 35px rgba(0,0,0,0.55);
+		}
+
+		h3{
+			text-align:center;
+			color:#f7c948;
+			font-size:32px;
+			margin-bottom:35px;
+			letter-spacing:2px;
+		}
+
+		table{
+			width:100%;
+		}
+
+		td{
+			padding:12px;
+			color:white;
+			font-size:16px;
+			vertical-align:top;
+		}
+
+		input[type="text"],
+		input[type="date"],
+		input[type="password"],
+		input[type="email"],
+		textarea{
+			width:100%;
+			padding:14px;
+			border:none;
+			outline:none;
+			border-radius:12px;
+			background:rgba(255,255,255,0.06);
+			border:1px solid rgba(255,196,0,0.25);
+			color:white;
+			font-size:15px;
+		}
+
+		input::placeholder,
+		textarea::placeholder{
+			color:#bbb;
+		}
+
+		textarea{
+			resize:none;
+		}
+
+		input[type="radio"]{
+			margin-right:8px;
+		}
+
+		input[type="submit"]{
+			width:100%;
+			padding:14px;
+			border:none;
+			border-radius:12px;
+			background:linear-gradient(to right,#f7c948,#d4a017);
+			color:#111;
+			font-size:17px;
+			font-weight:bold;
+			cursor:pointer;
+			transition:0.3s;
+			margin-top:10px;
+		}
+
+		input[type="submit"]:hover{
+			transform:translateY(-3px);
+			box-shadow:0 0 18px rgba(247,201,72,0.45);
+		}
+
+		input:focus,
+		textarea:focus{
+			border:1px solid #f7c948;
+			box-shadow:0 0 10px rgba(247,201,72,0.3);
+		}
+
+		.note{
+			font-size:12px;
+			color:#bbb;
+			margin-top:6px;
+			display:block;
+		}
+
+		@media(max-width:768px){
+
+			.form-box{
+				width:100%;
+				padding:30px 20px;
+			}
+
+			h3{
+				font-size:24px;
+			}
+
+			td{
+				display:block;
+				width:100%;
+				padding:8px 0;
+			}
+
+			.back-btn{
+				top:15px;
+				left:15px;
+				padding:10px 16px;
+				font-size:14px;
+			}
+		}
+
+        input:invalid,
+textarea:invalid{
+	border:2px solid #ff4d4d;
+	box-shadow:0 0 10px rgba(255,77,77,0.4);
+}
+
+input:valid,
+textarea:valid{
+	border:2px solid #28c76f;
+}
+
+input:focus:invalid,
+textarea:focus:invalid{
+	border:2px solid #ff4d4d;
+	box-shadow:0 0 12px rgba(255,77,77,0.6);
+}
+
+input:focus:valid,
+textarea:focus:valid{
+	border:2px solid #28c76f;
+	box-shadow:0 0 12px rgba(40,199,111,0.5);
+}
+
+	</style>
+
+</head>
+
+<body>
+
+	<a href="/temp/main/" class="back-btn">
+		<i class="fa-solid fa-arrow-left"></i> Home
+	</a>
+
+	<div class="form-box">
+
+		<center>
+
+			<form method="post">
+
+				{% csrf_token %}
+
+				<h3>
+					<i class="fa-solid fa-user-plus"></i>
+					USER REGISTER
+				</h3>
+
+				<table>
+
+					<tr>
+						<td>Full Name</td>
+						<td>
+							<input type="text" name="name"
+							placeholder="Enter full name"
+							pattern="[A-Za-z ]{3,40}"
+							title="Only letters allowed. Minimum 3 characters"
+							required>
+
+							<span class="note">
+								Only letters allowed
+							</span>
+						</td>
+					</tr>
+
+					<tr>
+						<td>Gender</td>
+						<td>
+							<input type="radio" name="gender" value="Male" required>Male
+							&nbsp;&nbsp;&nbsp;
+
+							<input type="radio" name="gender" value="Female">Female
+						</td>
+					</tr>
+
+					<tr>
+						<td>Date of Birth</td>
+						<td>
+							<input type="date" name="date" required>
+						</td>
+					</tr>
+
+					<tr>
+						<td>Email ID</td>
+						<td>
+							<input type="email" name="id"
+							placeholder="Enter email"
+							pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+							title="Enter a valid email address"
+							required>
+
+							<span class="note">
+								Must contain @ and domain
+							</span>
+						</td>
+					</tr>
+
+					<tr>
+						<td>Phone Number</td>
+						<td>
+							<input type="text" name="phone"
+							placeholder="Enter phone number"
+							pattern="[0-9]{10}"
+							maxlength="10"
+							title="Phone number must contain 10 digits"
+							required>
+
+							<span class="note">
+								Only 10 digits allowed
+							</span>
+						</td>
+					</tr>
+
+					<tr>
+						<td>District</td>
+						<td>
+							<input type="text" name="dis"
+							placeholder="Enter district"
+							pattern="[A-Za-z ]{3,30}"
+							title="Only letters allowed"
+							required>
+						</td>
+					</tr>
+
+					<tr>
+						<td>Address</td>
+						<td>
+							<textarea rows="3" name="address"
+							placeholder="Enter address"
+							minlength="10"
+							title="Minimum 10 characters"
+							required></textarea>
+
+							<span class="note">
+								Minimum 10 characters
+							</span>
+						</td>
+					</tr>
+
+					<tr>
+						<td>Username</td>
+						<td>
+							<input type="text" name="user"
+							placeholder="Enter username"
+							pattern="[A-Za-z0-9]{4,15}"
+							title="Username must contain 4-15 letters or numbers"
+							required>
+
+							<span class="note">
+								4-15 letters or numbers
+							</span>
+						</td>
+					</tr>
+
+					<tr>
+						<td>Password</td>
+						<td>
+							<input type="password" name="pass"
+							placeholder="Enter password"
+
+							pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,8}"
+
+							title="Password must contain 6-8 characters, one uppercase letter, one lowercase letter and one number"
+
+							required>
+
+							<span class="note">
+								6-8 characters, uppercase, lowercase and number required
+							</span>
+						</td>
+					</tr>
+
+					<tr>
+						<td></td>
+						<td>
+							<input type="submit" value="REGISTER">
+						</td>
+					</tr>
+
+				</table>
+
+			</form>
+
+		</center>
+
+	</div>
+
+</body>
+</html>

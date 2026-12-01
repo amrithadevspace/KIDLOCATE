@@ -1,0 +1,1497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>KIDLOCATE</title>
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="/static/css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/static/css/aos.css">
+    <link rel="stylesheet" href="/static/css/ionicons.min.css">
+    <link rel="stylesheet" href="/static/css/flaticon.css">
+    <link rel="stylesheet" href="/static/css/icomoon.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #081120;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --navy: #081120;
+            --navy-light: #10243c;
+            --gold: #ffcc00;
+            --white: #ffffff;
+            --text: #cbd3df;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .kid-navbar {
+            width: 100%;
+            min-height: 90px;
+            padding: 12px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(110deg, #050b16, #10243c);
+            border-bottom: 1px solid rgba(255,204,0,0.35);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .brand {
+            text-decoration: none !important;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(255,204,0,0.13);
+            border: 1px solid rgba(255,204,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            font-size: 25px;
+        }
+
+        .brand-text h2 {
+            color: white;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .brand-text span {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+            margin: 0;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu > li > a {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 13px 17px;
+            color: #ffffff !important;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-decoration: none !important;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-menu > li > a i {
+            color: var(--gold);
+            font-size: 15px;
+        }
+
+        .nav-menu > li > a:hover {
+            background: rgba(255,204,0,0.12);
+            color: var(--gold) !important;
+            transform: translateY(-2px);
+        }
+
+        .dropdown-menu-custom {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 230px;
+            background: #10243c;
+            border: 1px solid rgba(255,204,0,0.3);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            list-style: none;
+        }
+
+        .dropdown-custom:hover .dropdown-menu-custom,
+        .dropdown-custom:focus-within .dropdown-menu-custom {
+            display: block;
+        }
+
+        .dropdown-menu-custom a {
+            display: block;
+            padding: 12px 15px;
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-size: 13px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .dropdown-menu-custom a i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        .dropdown-menu-custom a:hover {
+            background: rgba(255,204,0,0.13);
+            color: var(--gold) !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(255,204,0,0.4);
+            color: var(--gold);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        /* ================= BANNER ================= */
+
+        .hero-section {
+            width: 100%;
+            min-height: 620px;
+            background:
+                linear-gradient(rgba(3,10,22,0.45), rgba(3,10,22,0.78)),
+                url('/static/images/top user.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding: 40px 20px;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 10px 22px;
+            color: var(--gold);
+            background: rgba(255,204,0,0.12);
+            border: 1px solid rgba(255,204,0,0.4);
+            border-radius: 30px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: clamp(42px, 7vw, 75px);
+            font-weight: 800;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+        }
+
+        .hero-content p {
+            color: #e0e5ed;
+            font-size: 17px;
+            line-height: 2;
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .hero-line {
+            width: 90px;
+            height: 4px;
+            background: var(--gold);
+            margin: 30px auto;
+            border-radius: 10px;
+        }
+
+        /* ================= COMMON SECTION ================= */
+
+        .section-padding {
+            padding: 90px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading span {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            color: white;
+            font-size: clamp(30px, 4vw, 45px);
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .section-heading p {
+            color: var(--text);
+            max-width: 750px;
+            margin: 18px auto 0;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about-section {
+            background: linear-gradient(180deg, #081120, #0d1b2e);
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-box {
+            width: 850px;
+            max-width: 100%;
+            padding: 60px;
+            text-align: center;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,204,0,0.22);
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+            transition: 0.4s;
+        }
+
+        .about-box:hover {
+            transform: translateY(-7px);
+            border-color: var(--gold);
+        }
+
+        .about-tag {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .about-box h2 {
+            color: white;
+            font-size: 42px;
+            margin: 22px 0;
+            font-weight: 700;
+        }
+
+        .about-box p {
+            color: #cbd3df;
+            font-size: 16px;
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .feature-section {
+            background: #0d1b2e;
+            padding: 90px 7%;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .feature-box {
+            background: #13253d;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(255,204,0,0.1);
+        }
+
+        .icon-box {
+            width: 85px;
+            height: 85px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            border-radius: 20px;
+            font-size: 34px;
+        }
+
+        .blue {
+            background: rgba(77,163,255,0.13);
+            color: #4da3ff;
+        }
+
+        .green {
+            background: rgba(74,222,128,0.13);
+            color: #4ade80;
+        }
+
+        .red {
+            background: rgba(255,107,107,0.13);
+            color: #ff6b6b;
+        }
+
+        .feature-box h3 {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            min-height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .feature-line {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 18px auto 25px;
+        }
+
+        .feature-btn {
+            display: inline-block;
+            padding: 11px 25px;
+            margin: 5px;
+            border-radius: 7px;
+            background: var(--gold);
+            color: #081120 !important;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none !important;
+            transition: 0.3s;
+        }
+
+        .feature-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* ================= STATISTICS ================= */
+
+        .stats-section {
+            padding: 90px 7%;
+            background:
+                linear-gradient(rgba(5,13,27,0.78), rgba(5,13,27,0.88)),
+                url('/static/bottom kid.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .stats-container {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .stat-card {
+            padding: 35px 15px;
+            text-align: center;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 17px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-9px);
+            border-color: var(--gold);
+            background: rgba(255,204,0,0.08);
+        }
+
+        .stat-card i {
+            color: var(--gold);
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card h3 {
+            color: white;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #d4dbe5;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* ================= SUCCESS STORIES ================= */
+
+        .success-section {
+            background: linear-gradient(180deg, #081120, #111e30);
+        }
+
+        .success-container {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .success-card {
+            padding: 40px 30px;
+            text-align: center;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 20px;
+            transition: 0.4s;
+        }
+
+        .success-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(255,204,0,0.1);
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,204,0,0.12);
+            color: var(--gold);
+            font-size: 32px;
+        }
+
+        .success-card h3 {
+            color: white;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .success-card p {
+            color: #cbd3df;
+            font-size: 14px;
+            line-height: 2;
+            min-height: 110px;
+        }
+
+        .success-card span {
+            display: block;
+            color: var(--gold);
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 18px;
+            margin-top: 15px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ================= HOPE SECTION ================= */
+
+        .hope-section {
+            background: #0d1b2e;
+        }
+
+        .hope-container {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .hope-card {
+            text-align: center;
+            padding: 40px 28px;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,204,0,0.2);
+            border-radius: 20px;
+            transition: 0.4s;
+        }
+
+        .hope-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(255,204,0,0.1);
+        }
+
+        .hope-icon {
+            width: 85px;
+            height: 85px;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: rgba(255,204,0,0.12);
+            color: var(--gold);
+            font-size: 32px;
+        }
+
+        .hope-card h3 {
+            color: white;
+            font-size: 20px;
+            margin: 25px 0 15px;
+        }
+
+        .hope-card p {
+            color: #cbd3df;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .hope-line {
+            width: 55px;
+            height: 3px;
+            background: var(--gold);
+            margin: 25px auto 15px;
+        }
+
+        .hope-card span {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .kid-footer {
+            padding: 75px 7% 25px;
+            background:
+                linear-gradient(rgba(3,9,19,0.94), rgba(3,9,19,0.96)),
+                url('/static/images/footerkid.png');
+            background-size: cover;
+            background-position: center;
+            border-top: 1px solid rgba(255,204,0,0.18);
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.3fr 1.4fr 1fr 1.2fr;
+            gap: 35px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background: var(--gold);
+            margin-top: 12px;
+        }
+
+        .footer-column p {
+            color: #bfc9d6;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column li {
+            color: #cbd3df;
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .footer-column li i {
+            color: var(--gold);
+            margin-right: 10px;
+            width: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.08);
+            color: var(--gold) !important;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--navy) !important;
+            transform: translateY(-4px);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 50px auto 0;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #aeb9c8;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .footer-bottom span {
+            color: var(--gold);
+        }
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1100px) {
+
+            .kid-navbar {
+                padding: 15px 4%;
+            }
+
+            .nav-menu {
+                gap: 3px;
+            }
+
+            .nav-menu > li > a {
+                padding: 12px 10px;
+                font-size: 11px;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 768px) {
+
+            .kid-navbar {
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 5px;
+                padding: 18px 0 5px;
+            }
+
+            .nav-menu.show {
+                display: flex;
+            }
+
+            .nav-menu > li > a {
+                font-size: 13px;
+                padding: 13px 15px;
+            }
+
+            .dropdown-menu-custom {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                margin-top: 5px;
+            }
+
+            .dropdown-custom.open .dropdown-menu-custom {
+                display: block;
+            }
+
+            .hero-section {
+                min-height: 480px;
+            }
+
+            .hero-content h1 {
+                letter-spacing: 2px;
+            }
+
+            .section-padding {
+                padding: 65px 6%;
+            }
+
+            .about-box {
+                padding: 40px 25px;
+            }
+
+            .about-box h2 {
+                font-size: 32px;
+            }
+
+            .feature-container,
+            .success-container,
+            .hope-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .success-card p {
+                min-height: auto;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        @media(max-width: 450px) {
+
+            .brand-text h2 {
+                font-size: 21px;
+            }
+
+            .brand-icon {
+                width: 43px;
+                height: 43px;
+                font-size: 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav class="kid-navbar">
+
+    <a href="/user/view_user2/" class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-shield-heart"></i>
+        </div>
+
+        <div class="brand-text">
+            <h2>KIDLOCATE</h2>
+            <span>FIND • PROTECT • BRING BACK</span>
+        </div>
+
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-menu" id="navMenu">
+
+        <li>
+            <a href="/user/view_user2/">
+                <i class="fa-solid fa-users"></i>
+                VIEW USER
+            </a>
+        </li>
+
+        <li>
+            <a href="/feedback/view_feed2/">
+                <i class="fa-solid fa-comment-dots"></i>
+                VIEW FEEDBACK
+            </a>
+        </li>
+
+        <li class="dropdown-custom" id="complaintDropdown">
+
+            <a href="#" id="complaintToggle" aria-expanded="false">
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+                COMPLAINT
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+
+            <ul class="dropdown-menu-custom">
+
+                <li>
+                    <a href="/complaint/view_com2/">
+                        <i class="fa-solid fa-eye"></i>
+                        View Complaint & Post reply
+                    </a>
+                </li>
+
+            </ul>
+
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- ================= HERO BANNER ================= -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            POLICE DASHBOARD
+        </span>
+
+        <h1>
+            <span></span>
+        </h1>
+
+        <div class="hero-line"></div>
+
+{#        <p>#}
+{#            Manage users, review feedback and respond to complaints.#}
+{#            Work together to build a safer community and help families#}
+{#            reconnect with their loved ones.#}
+{#        </p>#}
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about-section section-padding">
+
+    <div class="about-box">
+
+        <span class="about-tag">
+            SAFE • QUICK • SUPPORTIVE
+        </span>
+
+        <h2>Bringing Hope To Families</h2>
+
+        <p>
+            KidLocate is a trusted platform created to help find missing
+            children and persons quickly and safely. Users can report
+            missing cases, access emergency contacts, and stay updated
+            through awareness alerts.
+        </p>
+
+        <p>
+            Our mission is to reconnect families, spread hope, and build
+            a safer community with the support of police, volunteers,
+            and the public.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ADMIN FEATURES ================= -->
+
+<section class="feature-section">
+
+    <div class="section-heading">
+
+        <span>ADMIN CONTROL PANEL</span>
+
+        <h2>Manage Your Platform</h2>
+
+        <p>
+            Access important management features and keep the
+            KidLocate platform organized and updated.
+        </p>
+
+    </div>
+
+    <div class="feature-container">
+
+        <!-- AWARENESS -->
+
+        <div class="feature-box">
+
+            <div class="icon-box blue">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+
+            <h3>ADD AWARENESS</h3>
+
+            <div class="feature-line"></div>
+
+            <a href="/awairness/awair/" class="feature-btn">
+                <i class="fa-solid fa-plus"></i>
+                ADD AWARENESS
+            </a>
+
+        </div>
+
+
+        <!-- MISSING CASES -->
+
+        <div class="feature-box">
+
+            <div class="icon-box green">
+                <i class="fa-solid fa-magnifying-glass-location"></i>
+            </div>
+
+            <h3>MANAGE MISSING CASES</h3>
+
+            <div class="feature-line"></div>
+
+            <a href="/missing/man_miss/" class="feature-btn">
+                <i class="fa-solid fa-folder-open"></i>
+                MANAGE CASES
+            </a>
+
+        </div>
+
+
+        <!-- EMERGENCY NUMBERS -->
+
+        <div class="feature-box">
+
+            <div class="icon-box red">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <h3>EMERGENCY NUMBERS</h3>
+
+            <div class="feature-line"></div>
+
+            <a href="/emergency_no/view_emer2/" class="feature-btn">
+                <i class="fa-solid fa-eye"></i>
+                VIEW
+            </a>
+
+            <a href="/emergency_no/emer/" class="feature-btn">
+                <i class="fa-solid fa-plus"></i>
+                ADD
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats-section">
+
+    <div class="section-heading">
+
+        <span>OUR IMPACT</span>
+
+        <h2>Making A Difference Together</h2>
+
+        <p>
+            Every report, every helping hand and every action
+            brings us closer to a safer community.
+        </p>
+
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <h3>250+</h3>
+
+            <p>Cases Reported</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            <h3>180+</h3>
+
+            <p>People Located</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-people-group"></i>
+
+            <h3>500+</h3>
+
+            <p>Community Helpers</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <i class="fa-solid fa-phone-volume"></i>
+
+            <h3>24/7</h3>
+
+            <p>Emergency Support</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SUCCESS STORIES ================= -->
+
+<section class="success-section section-padding">
+
+    <div class="section-heading">
+
+        <span>STORIES OF HOPE</span>
+
+        <h2>SUCCESS STORIES</h2>
+
+        <p>
+            Real stories of hope, reunion, and community support.
+        </p>
+
+    </div>
+
+    <div class="success-container">
+
+        <div class="success-card">
+
+            <div class="success-icon">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+
+            <h3>Child Reunited Safely</h3>
+
+            <p>
+                A missing 10-year-old child was located within 6 hours
+                after the case was shared through KidLocate alerts.
+            </p>
+
+            <span>Kerala, India</span>
+
+        </div>
+
+
+        <div class="success-card">
+
+            <div class="success-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <h3>Community Support</h3>
+
+            <p>
+                Local volunteers and police worked together to help
+                identify and safely return a missing person home.
+            </p>
+
+            <span>Kochi City</span>
+
+        </div>
+
+
+        <div class="success-card">
+
+            <div class="success-icon">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+
+            <h3>Emergency Response</h3>
+
+            <p>
+                Emergency contacts and instant reporting helped speed up
+                search operations during a critical case.
+            </p>
+
+            <span>24/7 Assistance</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOPE SECTION ================= -->
+
+<section class="hope-section section-padding">
+
+    <div class="section-heading">
+
+        <span>TOGETHER WE CAN HELP</span>
+
+        <h2>Hope Starts With One Report</h2>
+
+        <p>
+            Every missing person deserves to be found safely.
+            With community support, quick reporting, and awareness,
+            KidLocate helps families reconnect with their loved ones.
+        </p>
+
+    </div>
+
+    <div class="hope-container">
+
+        <div class="hope-card">
+
+            <div class="hope-icon">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+
+            <h3>Fast Community Alerts</h3>
+
+            <p>
+                Instant case sharing helps nearby people stay alert
+                and support search operations quickly.
+            </p>
+
+            <div class="hope-line"></div>
+
+            <span>EMERGENCY AWARENESS</span>
+
+        </div>
+
+
+        <div class="hope-card">
+
+            <div class="hope-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <h3>Safe & Trusted Reporting</h3>
+
+            <p>
+                Families can securely report missing cases and receive
+                timely support from authorities and volunteers.
+            </p>
+
+            <div class="hope-line"></div>
+
+            <span>24/7 SUPPORT</span>
+
+        </div>
+
+
+        <div class="hope-card">
+
+            <div class="hope-icon">
+                <i class="fa-solid fa-people-group"></i>
+            </div>
+
+            <h3>Power Of Unity</h3>
+
+            <p>
+                When communities work together, hope becomes stronger
+                and chances of reunion increase significantly.
+            </p>
+
+            <div class="hope-line"></div>
+
+            <span>COMMUNITY DRIVEN</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="kid-footer">
+
+    <div class="footer-container">
+
+        <!-- ABOUT -->
+
+        <div class="footer-column">
+
+            <h3>About KidLocate</h3>
+
+            <p>
+                KidLocate is a missing person assistance platform
+                created to support families during emergencies.
+                Our mission is to spread awareness, encourage fast
+                reporting, and help reunite loved ones safely.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Twitter">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- AWARENESS -->
+
+        <div class="footer-column">
+
+            <h3>Hope & Awareness</h3>
+
+            <ul>
+
+                <li>
+                    <i class="fa-solid fa-heart"></i>
+                    Every report matters
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-shield-heart"></i>
+                    Safety comes first
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-users"></i>
+                    Communities save lives
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-bell"></i>
+                    Spread awareness
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- FEATURES -->
+
+        <div class="footer-column">
+
+            <h3>Features</h3>
+
+            <ul>
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Report Missing Cases
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-phone"></i>
+                    Emergency Contacts
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-bullhorn"></i>
+                    Awareness Updates
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-handshake-angle"></i>
+                    Community Support
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-column">
+
+            <h3>Need Help?</h3>
+
+            <ul>
+
+                <li>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Kerala, India
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-phone"></i>
+                    Emergency Support Available
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-envelope"></i>
+                    support@kidlocate.com
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="currentYear"></span>
+            <span>KidLocate</span> |
+            Together We Bring Hope, Safety & Reunion
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    // Mobile navigation
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    menuToggle.addEventListener("click", function () {
+
+        navMenu.classList.toggle("show");
+
+        const icon = menuToggle.querySelector("i");
+
+        if (navMenu.classList.contains("show")) {
+            icon.classList.replace("fa-bars", "fa-xmark");
+        } else {
+            icon.classList.replace("fa-xmark", "fa-bars");
+        }
+
+    });
+
+
+    // Complaint dropdown for mobile
+
+    const complaintDropdown = document.getElementById("complaintDropdown");
+    const complaintToggle = document.getElementById("complaintToggle");
+
+    complaintToggle.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        complaintDropdown.classList.toggle("open");
+
+        complaintToggle.setAttribute(
+            "aria-expanded",
+            complaintDropdown.classList.contains("open")
+        );
+
+    });
+
+
+    // Current year
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

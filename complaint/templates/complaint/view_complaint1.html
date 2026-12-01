@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>View Complaint</title>
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<style>
+
+		*{
+			margin:0;
+			padding:0;
+			box-sizing:border-box;
+			font-family:Arial,sans-serif;
+		}
+
+		body{
+			min-height:100vh;
+			background:
+			linear-gradient(rgba(7,17,34,0.88),rgba(7,17,34,0.92)),
+			url('images/main-bg.jpg');
+			background-size:cover;
+			background-position:center;
+			display:flex;
+			justify-content:center;
+			align-items:center;
+			padding:40px 20px;
+		}
+
+		.complaint-container{
+			width:100%;
+			max-width:1200px;
+			background:rgba(255,255,255,0.05);
+			border:1px solid rgba(255,255,255,0.08);
+			backdrop-filter:blur(10px);
+			border-radius:25px;
+			padding:45px;
+			box-shadow:0 0 35px rgba(0,0,0,0.4);
+		}
+
+		.title{
+			text-align:center;
+			margin-bottom:35px;
+		}
+
+		.title h3{
+			color:#ffffff;
+			font-size:38px;
+			letter-spacing:2px;
+			margin-bottom:12px;
+		}
+
+		.title p{
+			color:#cfcfcf;
+			font-size:16px;
+		}
+
+		.line{
+			width:90px;
+			height:4px;
+			background:#c49b63;
+			margin:18px auto 0;
+			border-radius:10px;
+		}
+
+		.table-box{
+			width:100%;
+			overflow-x:auto;
+		}
+
+		table{
+			width:100%;
+			border-collapse:collapse;
+			min-width:850px;
+		}
+
+		table th{
+			background:#c49b63;
+			color:#fff;
+			padding:18px;
+			font-size:17px;
+			text-align:center;
+		}
+
+		table td{
+			padding:18px;
+			text-align:center;
+			color:#e5e5e5;
+			border-bottom:1px solid rgba(255,255,255,0.08);
+			font-size:15px;
+			line-height:28px;
+			background:rgba(255,255,255,0.03);
+		}
+
+		table tr:hover td{
+			background:rgba(196,155,99,0.08);
+			transition:0.3s;
+		}
+
+		.reply-btn{
+			display:inline-block;
+			padding:10px 22px;
+			background:#c49b63;
+			color:white;
+			text-decoration:none;
+			border-radius:8px;
+			font-size:14px;
+			font-weight:600;
+			transition:0.3s;
+		}
+
+		.reply-btn:hover{
+			background:#e0b276;
+			transform:translateY(-2px);
+		}
+
+		.back-btn{
+			display:inline-flex;
+			align-items:center;
+			gap:8px;
+			margin-bottom:25px;
+			text-decoration:none;
+			color:white;
+			background:rgba(255,255,255,0.08);
+			padding:12px 20px;
+			border-radius:10px;
+			transition:0.3s;
+			font-size:14px;
+		}
+
+		.back-btn:hover{
+			background:#c49b63;
+		}
+
+		@media(max-width:768px){
+
+			.complaint-container{
+				padding:25px;
+			}
+
+			.title h3{
+				font-size:28px;
+			}
+
+			table th,
+			table td{
+				padding:14px;
+				font-size:14px;
+			}
+		}
+
+	</style>
+
+</head>
+
+<body>
+
+	<div class="complaint-container">
+
+        <a href="/temp/admin/" class="back-btn">
+
+			<i class="fa-solid fa-arrow-left"></i> Back Home
+		</a>
+
+
+		<div class="title">
+
+			<h3>VIEW COMPLAINTS</h3>
+
+			<p>
+				Manage complaints submitted by users and respond quickly.
+			</p>
+
+			<div class="line"></div>
+
+		</div>
+
+		<div class="table-box">
+
+			<table>
+
+				<tr>
+					<th>Sender Name</th>
+					<th>Date</th>
+					<th>Complaint</th>
+				</tr>
+
+				{% for i in aa %}
+
+				<tr>
+
+					<td>{{ i.user.username }}</td>
+
+					<td>{{ i.date }}</td>
+
+					<td>{{ i.complaint }}</td>
+
+
+				</tr>
+
+				{% endfor %}
+
+			</table>
+
+		</div>
+
+	</div>
+
+</body>
+</html>

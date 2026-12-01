@@ -1,0 +1,1916 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KIDLOCATE | Admin Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Existing Stylesheets -->
+    <link rel="stylesheet" href="/static/css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    <link rel="stylesheet" href="/static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/static/css/aos.css">
+    <link rel="stylesheet" href="/static/css/ionicons.min.css">
+    <link rel="stylesheet" href="/static/css/flaticon.css">
+    <link rel="stylesheet" href="/static/css/icomoon.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #081120;
+            --navy-light: #0d1b2e;
+            --card: #132238;
+            --gold: #ffcc00;
+            --white: #ffffff;
+            --text: #cbd2dc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--navy);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+
+        .ftco-navbar-light {
+            background: rgba(5, 11, 22, 0.98) !important;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.25);
+            padding: 14px 0;
+            min-height: 85px;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .ftco-navbar-light .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            color: var(--gold) !important;
+            font-size: 27px !important;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-right: 30px;
+        }
+
+        .navbar-brand span {
+            color: var(--white);
+        }
+
+        .navbar-collapse {
+            justify-content: flex-end;
+        }
+
+        .navbar-nav {
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-nav .nav-item {
+            position: relative;
+        }
+
+        .navbar-nav .nav-link {
+            color: #f5f5f5 !important;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 13px 17px !important;
+            border-radius: 8px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .navbar-nav .nav-link i {
+            color: var(--gold);
+            margin-right: 7px;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-item.show > .nav-link {
+            color: var(--gold) !important;
+            background: rgba(255, 204, 0, 0.09);
+        }
+
+        .dropdown-menu {
+            background: #132238;
+            border: 1px solid rgba(255, 204, 0, 0.25);
+            border-radius: 10px;
+            padding: 9px;
+            min-width: 225px;
+            margin-top: 8px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+        }
+
+        .dropdown-item {
+            color: #fff !important;
+            padding: 12px 14px;
+            font-size: 13px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .dropdown-item i {
+            color: var(--gold);
+            width: 22px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--gold);
+            color: var(--navy) !important;
+        }
+
+        .dropdown-item:hover i {
+            color: var(--navy);
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--gold) !important;
+            padding: 8px 12px;
+        }
+
+        .navbar-toggler span {
+            color: var(--gold);
+        }
+
+        /* HERO SECTION */
+
+        .home-slider {
+            position: relative;
+        }
+
+        .home-slider .slider-item {
+            height: 650px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .home-slider .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(5, 11, 22, 0.94),
+                rgba(5, 11, 22, 0.65),
+                rgba(5, 11, 22, 0.25)
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+
+        .hero-content .hero-tag {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 4px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            color: #fff;
+            font-size: clamp(38px, 5.2vw, 65px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1.25;
+            margin: 15px 0 22px;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+        }
+
+        .hero-content p {
+            color: #e0e0e0;
+            font-size: 16px;
+            line-height: 2;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none !important;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #fff;
+            color: var(--navy);
+            transform: translateY(-4px);
+        }
+
+        /* ABOUT SECTION */
+
+        .about-kidlocate {
+            width: 100%;
+            padding: 95px 7%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #081120, #0d1b2e);
+        }
+
+        .about-box {
+            max-width: 1000px;
+            width: 100%;
+            padding: 65px 75px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 204, 0, 0.22);
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+            transition: 0.4s;
+        }
+
+        .about-box:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 204, 0, 0.6);
+            box-shadow: 0 15px 40px rgba(255, 204, 0, 0.08);
+        }
+
+        .about-tag {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .about-box h2 {
+            color: #fff;
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 700;
+            margin: 20px 0 25px;
+        }
+
+        .about-box p {
+            color: #d6d6d6;
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+
+        .about-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FEATURE SECTION */
+
+        .feature-section {
+            padding: 90px 7%;
+            background: #0d1b2e;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 55px;
+        }
+
+        .section-heading span {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            color: #fff;
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .section-heading p {
+            color: #c5cbd5;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 700px;
+            margin: 15px auto 0;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .feature-box {
+            min-width: 0;
+            min-height: 390px;
+            padding: 38px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: #132238;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            transition: 0.4s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 30px rgba(255, 204, 0, 0.1);
+        }
+
+        .icon-box {
+            width: 90px;
+            height: 90px;
+            flex-shrink: 0;
+            margin: 0 auto 23px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 37px;
+        }
+
+        .blue {
+            background: rgba(0, 123, 255, 0.13);
+            color: #4da3ff;
+        }
+
+        .green {
+            background: rgba(25, 135, 84, 0.13);
+            color: #4ade80;
+        }
+
+        .red {
+            background: rgba(220, 53, 69, 0.13);
+            color: #ff6b6b;
+        }
+
+        .feature-box h3 {
+            color: #fff;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-line {
+            width: 65px;
+            height: 4px;
+            background: var(--gold);
+            margin: 12px auto 22px;
+            border-radius: 10px;
+        }
+
+        .feature-box p {
+            color: #cbd2dc;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+        .feature-btn {
+            display: inline-block;
+            padding: 11px 26px;
+            background: var(--gold);
+            color: var(--navy) !important;
+            border-radius: 8px;
+            text-decoration: none !important;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .feature-btn:hover {
+            background: #fff;
+            color: var(--navy) !important;
+        }
+
+        /* COUNTER SECTION */
+
+        .ftco-counter {
+            position: relative;
+            padding: 85px 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ftco-counter .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+        }
+
+        .ftco-counter .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .ftco-counter .row {
+            align-items: stretch;
+        }
+
+        .block-18 {
+            width: 100%;
+            min-height: 180px;
+            height: 100%;
+            padding: 28px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            transition: 0.4s;
+        }
+
+        .block-18:hover {
+            transform: translateY(-7px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 25px rgba(255, 204, 0, 0.12);
+        }
+
+        .block-18 .icon i {
+            color: var(--gold);
+            font-size: 33px;
+            margin-bottom: 12px;
+        }
+
+        .block-18 .number {
+            display: block;
+            color: #fff;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .block-18 span {
+            color: #d4d4d4;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* SUCCESS STORIES */
+
+        .success-section {
+            width: 100%;
+            padding: 90px 7%;
+            background: linear-gradient(to bottom, #081120, #111827);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-title {
+            text-align: center;
+            margin: 0 auto 55px;
+        }
+
+        .success-title h2 {
+            color: #fff;
+            font-size: clamp(30px, 4vw, 45px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .success-title p {
+            color: #cfcfcf;
+            font-size: 15px;
+        }
+
+        .success-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .success-card {
+            width: 100%;
+            min-height: 390px;
+            padding: 38px 28px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 0.4s;
+        }
+
+        .success-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 25px rgba(255, 204, 0, 0.1);
+        }
+
+        .success-icon {
+            width: 82px;
+            height: 82px;
+            flex-shrink: 0;
+            margin: 0 auto 23px;
+            border-radius: 20px;
+            background: rgba(255, 204, 0, 0.12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-icon i {
+            font-size: 35px;
+            color: var(--gold);
+        }
+
+        .success-card h3 {
+            color: #fff;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .success-card p {
+            color: #d4d4d4;
+            line-height: 1.9;
+            font-size: 14px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .success-card span {
+            display: block;
+            width: 100%;
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 600;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+
+        /* HOPE SECTION */
+
+        .hope-section {
+            padding: 90px 7%;
+            background: #0d1b2e;
+            text-align: center;
+        }
+
+        .hope-heading {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .hope-heading span {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .hope-heading h2 {
+            color: #fff;
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .hope-heading p {
+            color: #c5cbd5;
+            max-width: 750px;
+            margin: 20px auto 50px;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .hope-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .hope-card {
+            width: 100%;
+            min-height: 350px;
+            padding: 38px 28px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 0.4s;
+        }
+
+        .hope-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 25px rgba(255, 204, 0, 0.12);
+        }
+
+        .hope-icon {
+            width: 82px;
+            height: 82px;
+            flex-shrink: 0;
+            margin: auto;
+            border-radius: 50%;
+            background: rgba(255, 204, 0, 0.12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hope-icon i {
+            font-size: 34px;
+            color: var(--gold);
+        }
+
+        .hope-card h3 {
+            color: #fff;
+            font-size: 20px;
+            margin: 23px 0 14px;
+        }
+
+        .hope-card p {
+            color: #cfcfcf;
+            line-height: 1.9;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+
+        .hope-line {
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+            margin: 22px auto 15px;
+        }
+
+        .hope-card span {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* FOOTER */
+
+        .ftco-footer {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            padding: 75px 0 25px;
+            border-top: 1px solid rgba(255, 204, 0, 0.2);
+        }
+
+        .ftco-footer .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 11, 22, 0.95);
+        }
+
+        .ftco-footer > .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .ftco-footer .row.mb-5 {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .ftco-footer-widget {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+        }
+
+        .ftco-footer h2 {
+            color: var(--gold) !important;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            position: relative;
+        }
+
+        .ftco-footer h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 42px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 5px;
+        }
+
+        .ftco-footer p,
+        .ftco-footer li,
+        .ftco-footer span,
+        .ftco-footer .text {
+            color: #cbd2dc !important;
+            line-height: 1.9;
+            font-size: 13px;
+        }
+
+        .ftco-footer .heading {
+            color: #fff !important;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .ftco-footer a {
+            color: #d6d6d6 !important;
+            transition: 0.3s;
+        }
+
+        .ftco-footer a:hover {
+            color: var(--gold) !important;
+        }
+
+        .ftco-footer .block-21 {
+            margin-bottom: 20px !important;
+        }
+
+        .ftco-footer .block-21 .meta {
+            margin-bottom: 8px;
+        }
+
+        .ftco-footer .block-21 .meta span {
+            display: inline-block;
+            margin-right: 9px;
+            font-size: 12px;
+        }
+
+        .ftco-footer .block-21 .meta i {
+            color: var(--gold);
+            margin-right: 4px;
+        }
+
+        .ftco-footer .list-unstyled li {
+            margin-bottom: 7px;
+        }
+
+        .ftco-footer .block-23 i {
+            color: var(--gold);
+            width: 18px;
+        }
+
+        .ftco-footer-social {
+            gap: 9px;
+        }
+
+        .ftco-footer-social li {
+            margin-right: 0 !important;
+        }
+
+        .ftco-footer-social li a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .ftco-footer-social li a:hover {
+            background: var(--gold);
+        }
+
+        .ftco-footer-social li a:hover span {
+            color: var(--navy) !important;
+        }
+
+        .footer-bottom {
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 22px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #bfc5cf;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 991px) {
+            .ftco-navbar-light .container {
+                flex-wrap: wrap;
+            }
+
+            .navbar-collapse {
+                width: 100%;
+            }
+
+            .navbar-nav {
+                align-items: flex-start;
+                padding: 15px 0 5px;
+                gap: 3px;
+            }
+
+            .navbar-nav .nav-link {
+                width: 100%;
+            }
+
+            .dropdown-menu {
+                position: static !important;
+                float: none;
+                width: 100%;
+                margin-top: 5px;
+            }
+
+            .feature-container,
+            .success-container,
+            .hope-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .about-box {
+                padding: 50px 35px;
+            }
+
+            .ftco-footer .row.mb-5 > div {
+                margin-bottom: 35px !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .home-slider .slider-item {
+                height: 560px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+                line-height: 1.9;
+            }
+
+            .about-kidlocate,
+            .feature-section,
+            .success-section,
+            .hope-section {
+                padding: 65px 6%;
+            }
+
+            .about-box {
+                padding: 40px 25px;
+            }
+
+            .about-box h2 {
+                font-size: 30px;
+            }
+
+            .about-box p {
+                font-size: 14px;
+                line-height: 1.9;
+            }
+
+            .feature-container,
+            .success-container,
+            .hope-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .feature-box,
+            .success-card,
+            .hope-card {
+                min-height: auto;
+            }
+
+            .ftco-counter {
+                padding: 60px 0;
+            }
+
+            .ftco-counter .col-6 {
+                margin-bottom: 15px;
+            }
+
+            .block-18 {
+                min-height: 160px;
+            }
+
+            .ftco-footer {
+                padding: 60px 0 25px;
+            }
+
+            .ftco-footer .row.mb-5 > div {
+                margin-bottom: 25px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-brand {
+                font-size: 23px !important;
+            }
+
+            .home-slider .slider-item {
+                height: 520px;
+            }
+
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .hero-content .hero-tag {
+                font-size: 11px;
+                letter-spacing: 2px;
+            }
+
+            .hero-btn {
+                padding: 12px 20px;
+                font-size: 11px;
+            }
+
+            .about-box {
+                padding: 32px 18px;
+            }
+
+            .about-box h2 {
+                font-size: 27px;
+            }
+
+            .section-heading h2,
+            .hope-heading h2,
+            .success-title h2 {
+                font-size: 28px;
+            }
+
+            .block-18 .number {
+                font-size: 27px;
+            }
+
+            .block-18 span {
+                font-size: 11px;
+            }
+        }
+
+/* =====================================
+   NAVBAR FINAL ALIGNMENT FIX
+===================================== */
+
+@media (min-width: 992px) {
+
+    .ftco-navbar-light {
+        min-height: 85px;
+        padding: 12px 0;
+    }
+
+    .ftco-navbar-light .container {
+        width: 100%;
+        max-width: 1250px;
+        margin: auto;
+        padding: 0 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+    }
+
+    .navbar-brand {
+        margin-right: auto !important;
+        flex-shrink: 0;
+    }
+
+    .navbar-toggler {
+        display: none !important;
+    }
+
+    #ftco-nav {
+        display: flex !important;
+        flex-grow: 0;
+        justify-content: flex-end;
+    }
+
+    .navbar-nav {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-left: auto !important;
+        list-style: none !important;
+    }
+
+    .navbar-nav > li {
+        list-style: none !important;
+    }
+
+    .navbar-nav .nav-link {
+        white-space: nowrap;
+        text-decoration: none !important;
+    }
+
+    .navbar-nav .dropdown-menu {
+        display: none;
+        position: absolute !important;
+        top: 100%;
+        right: 0;
+        left: auto;
+        min-width: 240px;
+        background: #132238;
+        padding: 10px;
+        z-index: 9999;
+    }
+
+    .navbar-nav .dropdown.show > .dropdown-menu {
+        display: block;
+    }
+
+    .navbar-nav .dropdown-menu .dropdown-item {
+        display: block;
+        width: 100%;
+        white-space: nowrap;
+    }
+}
+
+/* Remove unwanted navigation bullets */
+
+.navbar-nav,
+.navbar-nav li {
+    list-style: none !important;
+}
+
+/* Mobile navbar */
+
+@media (max-width: 991px) {
+
+    .ftco-navbar-light .container {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .navbar-toggler {
+        margin-left: auto;
+    }
+
+    #ftco-nav {
+        width: 100%;
+    }
+
+    .navbar-nav {
+        display: flex;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100%;
+        padding: 15px 0;
+    }
+
+    .navbar-nav .nav-link {
+        display: block;
+        width: 100%;
+    }
+
+    .navbar-nav .dropdown-menu {
+        position: static !important;
+        width: 100%;
+        box-shadow: none;
+    }
+}
+
+
+/* =====================================
+   FOOTER FINAL ALIGNMENT FIX
+===================================== */
+
+.ftco-footer {
+    padding: 75px 0 25px;
+    overflow: hidden;
+}
+
+.ftco-footer > .container {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+/* Four properly arranged footer columns */
+
+.ftco-footer .row.mb-5 {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1.35fr 0.8fr 1fr;
+    gap: 35px;
+    align-items: start;
+    margin: 0 0 35px !important;
+}
+
+/* Remove Bootstrap column widths */
+
+.ftco-footer .row.mb-5 > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0;
+}
+
+.ftco-footer-widget {
+    width: 100%;
+    height: auto;
+    text-align: left;
+}
+
+.ftco-footer-widget h2 {
+    font-size: 19px;
+    margin-bottom: 22px;
+    white-space: normal;
+}
+
+.ftco-footer-widget p {
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: break-word;
+}
+
+/* Footer awareness section */
+
+.ftco-footer .block-21 {
+    display: block !important;
+    width: 100%;
+}
+
+.ftco-footer .block-21 .text {
+    width: 100%;
+    min-width: 0;
+}
+
+.ftco-footer .block-21 .heading {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ftco-footer .block-21 .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+}
+
+/* Features column */
+
+.ftco-footer .ftco-footer-widget ul {
+    padding-left: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.ftco-footer .ftco-footer-widget ul li {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+/* Contact column */
+
+.ftco-footer .block-23 ul {
+    padding: 0;
+    margin: 0;
+}
+
+.ftco-footer .block-23 li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 15px !important;
+}
+
+.ftco-footer .block-23 li i {
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.ftco-footer .block-23 li span {
+    overflow-wrap: anywhere;
+}
+
+/* Social icons */
+
+.ftco-footer-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+}
+
+.ftco-footer-social li {
+    margin: 0 !important;
+}
+
+.ftco-footer-social li a {
+    width: 40px;
+    height: 40px;
+}
+
+/* Copyright */
+
+.footer-bottom {
+    width: 100%;
+    margin-top: 25px;
+    padding: 25px 10px 0;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 991px) {
+
+    .ftco-footer .row.mb-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 575px) {
+
+    .ftco-footer > .container {
+        padding: 0 22px;
+    }
+
+    .ftco-footer .row.mb-5 {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .ftco-footer-widget h2 {
+        font-size: 19px;
+    }
+
+    .ftco-footer .block-21 {
+        margin-bottom: 20px !important;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light" id="ftco-navbar">
+        <div class="container">
+
+            <a class="navbar-brand" href="#top">
+                KID<span>LOCATE</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-toggle="collapse" data-target="#ftco-nav"
+                    aria-controls="ftco-nav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="ftco-nav">
+
+                <ul class="navbar-nav ml-auto">
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#"
+                           id="viewDropdown" data-toggle="dropdown"
+                           aria-haspopup="true" aria-expanded="false">
+                            <i class="fa-solid fa-eye"></i> VIEW
+                        </a>
+
+                        <div class="dropdown-menu" aria-labelledby="viewDropdown">
+                            <a class="dropdown-item" href="/user/view_user/">
+                                <i class="fa-solid fa-users"></i> VIEW USERS
+                            </a>
+
+                            <a class="dropdown-item" href="/complaint/view_com1/">
+                                <i class="fa-solid fa-file-circle-exclamation"></i> VIEW COMPLAINTS
+                            </a>
+
+                            <a class="dropdown-item" href="/feedback/view_feed/">
+                                <i class="fa-solid fa-comments"></i> VIEW FEEDBACK
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/police/man_pol/" class="nav-link">
+                            <i class="fa-solid fa-user-shield"></i> MANAGE POLICE
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="home-slider owl-carousel" id="top">
+
+        <div class="slider-item"
+             style="background-image: url('/static/images/top user.png');">
+
+            <div class="overlay"></div>
+
+            <div class="container">
+                <div class="row slider-text justify-content-center align-items-center">
+
+                    <div class="col-md-10 text-center ftco-animate hero-content">
+
+                        <span class="hero-tag">SAFETY • TRUST • HOPE</span>
+
+                        <h1>
+                            WELCOME TO <span>KIDLOCATE</span>
+                        </h1>
+
+                        <p>
+                            A platform dedicated to helping families find missing
+                            children and persons through public awareness,
+                            community support, and coordinated assistance.
+                        </p>
+
+                        <a href="/missing/view_miss2/" class="hero-btn">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            VIEW MISSING CASES
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-kidlocate">
+
+        <div class="about-box">
+
+            <span class="about-tag">SAFE • QUICK • SUPPORTIVE</span>
+
+            <h2>Bringing Hope To Families</h2>
+
+            <p>
+                KidLocate is a trusted platform created to help find missing
+                children and persons quickly and safely. Users can report
+                missing cases, access emergency contacts, and stay updated
+                through awareness alerts.
+            </p>
+
+            <p>
+                Our mission is to reconnect families, spread hope, and build
+                a safer community with the support of police, volunteers,
+                and the public.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURE SECTION -->
+
+    <section class="feature-section">
+
+        <div class="section-heading">
+            <span>OUR PLATFORM</span>
+            <h2>Explore KidLocate</h2>
+            <p>
+                Access important services and information designed to
+                support missing-person searches and emergency assistance.
+            </p>
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-box">
+
+                <div class="icon-box blue">
+                    <i class="fa-solid fa-user-secret"></i>
+                </div>
+
+                <h3>REPORT MISSING PERSON</h3>
+
+                <div class="feature-line"></div>
+
+                <p>
+                    Report missing child or person details with image
+                    and location information.
+                </p>
+
+            </div>
+
+            <div class="feature-box">
+
+                <div class="icon-box green">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                </div>
+
+                <h3>VIEW MISSING CASES</h3>
+
+                <div class="feature-line"></div>
+
+                <p>
+                    Explore missing-person cases and stay informed
+                    about important updates.
+                </p>
+
+                <a href="/missing/view_miss2/" class="feature-btn">
+                    VIEW CASES
+                </a>
+
+            </div>
+
+            <div class="feature-box">
+
+                <div class="icon-box red">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <h3>EMERGENCY NUMBERS</h3>
+
+                <div class="feature-line"></div>
+
+                <p>
+                    Access important emergency contact information
+                    quickly during critical situations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COUNTER SECTION -->
+
+    <section class="ftco-counter img" id="section-counter"
+             style="background-image: url('/static/bottom kid.png');"
+             data-stellar-background-ratio="0.5">
+
+        <div class="overlay"></div>
+
+        <div class="container">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-12">
+
+                    <div class="row">
+
+                        <div class="col-md-3 col-6 d-flex justify-content-center counter-wrap ftco-animate">
+                            <div class="block-18 text-center">
+                                <div class="icon">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                                <strong class="number">250+</strong>
+                                <span>Cases Reported</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 col-6 d-flex justify-content-center counter-wrap ftco-animate">
+                            <div class="block-18 text-center">
+                                <div class="icon">
+                                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                                </div>
+                                <strong class="number">180+</strong>
+                                <span>People Located</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 col-6 d-flex justify-content-center counter-wrap ftco-animate">
+                            <div class="block-18 text-center">
+                                <div class="icon">
+                                    <i class="fa-solid fa-handshake-angle"></i>
+                                </div>
+                                <strong class="number">500+</strong>
+                                <span>Community Helpers</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 col-6 d-flex justify-content-center counter-wrap ftco-animate">
+                            <div class="block-18 text-center">
+                                <div class="icon">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+                                <strong class="number">24/7</strong>
+                                <span>Emergency Support</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SUCCESS STORIES -->
+
+    <section class="success-section">
+
+        <div class="success-title">
+            <h2>SUCCESS STORIES</h2>
+            <p>Real stories of hope, reunion, and community support.</p>
+        </div>
+
+        <div class="success-container">
+
+            <div class="success-card">
+
+                <div class="success-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <h3>Child Reunited Safely</h3>
+
+                <p>
+                    A missing 10-year-old child was located within 6 hours
+                    after the case was shared through KidLocate alerts.
+                </p>
+
+                <span>Kerala, India</span>
+
+            </div>
+
+            <div class="success-card">
+
+                <div class="success-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <h3>Community Support</h3>
+
+                <p>
+                    Local volunteers and police worked together to help
+                    identify and safely return a missing person home.
+                </p>
+
+                <span>Kochi City</span>
+
+            </div>
+
+            <div class="success-card">
+
+                <div class="success-icon">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+
+                <h3>Emergency Response</h3>
+
+                <p>
+                    Emergency contacts and instant reporting helped speed up
+                    search operations during a critical case.
+                </p>
+
+                <span>24/7 Assistance</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HOPE SECTION -->
+
+    <section class="hope-section">
+
+        <div class="hope-heading">
+
+            <span>TOGETHER WE CAN HELP</span>
+
+            <h2>Hope Starts With One Report</h2>
+
+            <p>
+                Every missing person deserves to be found safely.
+                With community support, quick reporting, and awareness,
+                KidLocate helps families reconnect with their loved ones.
+            </p>
+
+        </div>
+
+        <div class="hope-container">
+
+            <div class="hope-card">
+
+                <div class="hope-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+
+                <h3>Fast Community Alerts</h3>
+
+                <p>
+                    Instant case sharing helps nearby people stay alert
+                    and support search operations quickly.
+                </p>
+
+                <div class="hope-line"></div>
+
+                <span>EMERGENCY AWARENESS</span>
+
+            </div>
+
+            <div class="hope-card">
+
+                <div class="hope-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <h3>Safe & Trusted Reporting</h3>
+
+                <p>
+                    Families can securely report missing cases and receive
+                    timely support from authorities and volunteers.
+                </p>
+
+                <div class="hope-line"></div>
+
+                <span>24/7 SUPPORT</span>
+
+            </div>
+
+            <div class="hope-card">
+
+                <div class="hope-icon">
+                    <i class="fa-solid fa-people-group"></i>
+                </div>
+
+                <h3>Power Of Unity</h3>
+
+                <p>
+                    When communities work together, hope becomes stronger
+                    and chances of reunion increase significantly.
+                </p>
+
+                <div class="hope-line"></div>
+
+                <span>COMMUNITY DRIVEN</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="ftco-footer ftco-section img"
+            style="background-image: url('/static/images/footerkid.png');">
+
+        <div class="overlay"></div>
+
+        <div class="container">
+
+            <div class="row mb-5">
+
+                <!-- ABOUT -->
+
+                <div class="col-lg-3 col-md-6 mb-5">
+
+                    <div class="ftco-footer-widget">
+
+                        <h2>About KidLocate</h2>
+
+                        <p>
+                            KidLocate is a missing person assistance platform
+                            created to support families during emergencies.
+                            Our mission is to spread awareness, encourage fast
+                            reporting, and help reunite loved ones safely.
+                        </p>
+
+                        <ul class="ftco-footer-social list-unstyled d-flex mt-4">
+
+                            <li class="ftco-animate mr-2">
+                                <a href="#"><span class="icon-twitter"></span></a>
+                            </li>
+
+                            <li class="ftco-animate mr-2">
+                                <a href="#"><span class="icon-facebook"></span></a>
+                            </li>
+
+                            <li class="ftco-animate">
+                                <a href="#"><span class="icon-instagram"></span></a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <!-- AWARENESS -->
+
+                <div class="col-lg-4 col-md-6 mb-5">
+
+                    <div class="ftco-footer-widget">
+
+                        <h2>Hope & Awareness</h2>
+
+                        <div class="block-21 mb-4 d-flex">
+
+                            <div class="text">
+                                <h3 class="heading">Every Report Matters</h3>
+
+                                <div class="meta">
+                                    <span><i class="fa-solid fa-heart"></i> Hope</span>
+                                    <span><i class="fa-solid fa-shield-halved"></i> Safety</span>
+                                </div>
+
+                                <p>
+                                    Quick action and public awareness can
+                                    increase the chances of finding missing
+                                    persons safely.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="block-21 mb-4 d-flex">
+
+                            <div class="text">
+                                <h3 class="heading">Communities Save Lives</h3>
+
+                                <div class="meta">
+                                    <span><i class="fa-solid fa-users"></i> Support</span>
+                                    <span><i class="fa-solid fa-bell"></i> Alerts</span>
+                                </div>
+
+                                <p>
+                                    Together, communities, volunteers, and
+                                    authorities can create safer environments
+                                    for everyone.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FEATURES -->
+
+                <div class="col-lg-2 col-md-6 mb-5">
+
+                    <div class="ftco-footer-widget">
+
+                        <h2>Features</h2>
+
+                        <ul class="list-unstyled">
+                            <li><span class="py-2 d-block">Report Missing Cases</span></li>
+                            <li><span class="py-2 d-block">Emergency Contacts</span></li>
+                            <li><span class="py-2 d-block">Awareness Updates</span></li>
+                            <li><span class="py-2 d-block">Community Support</span></li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTACT -->
+
+                <div class="col-lg-3 col-md-6 mb-5">
+
+                    <div class="ftco-footer-widget">
+
+                        <h2>Need Help?</h2>
+
+                        <div class="block-23 mb-3">
+
+                            <ul class="list-unstyled">
+
+                                <li class="mb-3">
+                                    <i class="fa-solid fa-location-dot mr-2"></i>
+                                    <span>Kerala, India</span>
+                                </li>
+
+                                <li class="mb-3">
+                                    <i class="fa-solid fa-phone mr-2"></i>
+                                    <span>Emergency Support Available</span>
+                                </li>
+
+                                <li class="mb-3">
+                                    <i class="fa-solid fa-envelope mr-2"></i>
+                                    <span>support@kidlocate.com</span>
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COPYRIGHT -->
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <script>document.write(new Date().getFullYear());</script>
+                    KIDLOCATE | Together We Bring Hope, Safety & Reunion
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- LOADER -->
+
+    <div id="ftco-loader" class="show fullscreen">
+        <svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22"
+                    fill="none" stroke-width="4" stroke="#eeeeee"/>
+            <circle class="path" cx="24" cy="24" r="22"
+                    fill="none" stroke-width="4"
+                    stroke-miterlimit="10" stroke="#ffcc00"/>
+        </svg>
+    </div>
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="/static/js/popper.min.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+    <script src="/static/js/jquery.easing.1.3.js"></script>
+    <script src="/static/js/jquery.waypoints.min.js"></script>
+    <script src="/static/js/jquery.stellar.min.js"></script>
+    <script src="/static/js/owl.carousel.min.js"></script>
+    <script src="/static/js/aos.js"></script>
+    <script src="/static/js/jquery.animateNumber.min.js"></script>
+    <script src="/static/js/scrollax.min.js"></script>
+    <script src="/static/js/main.js"></script>
+
+</body>
+</html>

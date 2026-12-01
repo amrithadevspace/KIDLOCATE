@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>view emergency</title>
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<style>
+
+		*{
+			margin:0;
+			padding:0;
+			box-sizing:border-box;
+			font-family:Arial,sans-serif;
+		}
+
+		body{
+			min-height:100vh;
+			padding:50px 20px;
+			background:
+			linear-gradient(rgba(0,0,0,0.82),rgba(0,0,0,0.82)),
+			url('/static/images/emergency-bg.jpg');
+
+			background-size:cover;
+			background-position:center;
+			display:flex;
+			justify-content:center;
+			align-items:center;
+			position:relative;
+		}
+
+		.back-btn{
+			position:absolute;
+			top:25px;
+			left:25px;
+			text-decoration:none;
+			background:rgba(255,255,255,0.12);
+			color:#f7c948;
+			padding:12px 20px;
+			border-radius:12px;
+			font-size:16px;
+			font-weight:bold;
+			border:1px solid rgba(255,196,0,0.4);
+			backdrop-filter:blur(6px);
+			transition:0.3s;
+		}
+
+		.back-btn:hover{
+			background:#f7c948;
+			color:#111;
+			box-shadow:0 0 15px rgba(247,201,72,0.5);
+		}
+
+		.main-box{
+			width:95%;
+			max-width:900px;
+			background:rgba(8,15,35,0.9);
+			padding:40px;
+			border-radius:20px;
+			border:1px solid rgba(255,196,0,0.3);
+			box-shadow:0 0 30px rgba(0,0,0,0.5);
+			backdrop-filter:blur(8px);
+		}
+
+		h3{
+			text-align:center;
+			color:#f7c948;
+			font-size:34px;
+			margin-bottom:30px;
+			letter-spacing:2px;
+		}
+
+		table{
+			width:100%;
+			border-collapse:collapse;
+			overflow:hidden;
+			border-radius:15px;
+		}
+
+		th{
+			background:linear-gradient(to right,#f7c948,#d4a017);
+			color:#111;
+			padding:18px;
+			font-size:18px;
+			text-transform:uppercase;
+		}
+
+		td{
+			padding:18px;
+			text-align:center;
+			color:white;
+			font-size:16px;
+			border-bottom:1px solid rgba(255,255,255,0.08);
+			background:rgba(255,255,255,0.03);
+		}
+
+		tr:hover td{
+			background:rgba(247,201,72,0.08);
+			transition:0.3s;
+		}
+
+		@media(max-width:768px){
+
+			.main-box{
+				padding:20px;
+			}
+
+			h3{
+				font-size:24px;
+			}
+
+			th,td{
+				padding:12px 8px;
+				font-size:14px;
+			}
+
+			.back-btn{
+				top:15px;
+				left:15px;
+				padding:10px 16px;
+				font-size:14px;
+			}
+
+		}
+
+	</style>
+
+</head>
+<body>
+
+	<a href="/temp/user/" class="back-btn">
+		<i class="fa-solid fa-arrow-left"></i> Home
+	</a>
+
+	<div class="main-box">
+
+		<center>
+
+			<h3>
+				<i class="fa-solid fa-phone-volume"></i>
+				VIEW EMERGENCY NUMBER
+			</h3>
+
+			<table border="1">
+
+				<tr>
+					<th>District</th>
+					<th>Emergency Number</th>
+				</tr>
+
+	            {% for i in aa %}
+
+				<tr>
+					<td>{{ i.service }}</td>
+					<td>{{ i.emergency_no}}</td>
+				</tr>
+
+	            {% endfor %}
+
+			</table>
+
+		</center>
+
+	</div>
+
+</body>
+</html>
