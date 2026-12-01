@@ -47,11 +47,4 @@ The primary objective of KIDLOCATE is to develop a centralized digital platform 
 - User-friendly and responsive interface.
 - Database-driven management using MySQL.
 
-## 👩‍💻 Developed By
-
-**Amritha**  
-Python Full Stack Developer
-
----
-
 ⭐ **KIDLOCATE – Bringing Hope Through Technology.**
